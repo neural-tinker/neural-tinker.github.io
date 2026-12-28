@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-28T23:49:53.486Z",
+  "owner": "neural-tinker",
+  "items": [
+    {
+      "slug": "aether-piano",
+      "name": "Aether Piano",
+      "description": "Procedural solo classical piano console with pure-NumPy string synthesis, multi-persona cadential hand-offs, Daytime/Nighttime dynamics, and LAN speaker streaming.",
+      "tab": "ha",
+      "section": "integration",
+      "version": "v1.0.2",
+      "updatedAt": "2026-12-28T19:35:04Z",
+      "repoUrl": "https://github.com/neural-tinker/aether-piano",
+      "demoUrl": "https://neural-tinker.github.io/aether-piano/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-piano/main/dist/aether-piano-story.gif",
+      "stars": 0
+    },
+    {
+      "slug": "aether-noise",
+      "name": "Aether Noise",
+      "description": "Procedural sleep soundscape station with savable presets, 4-trace visualizer, dynamic multi-sound mixer, browser preview, offline 1h MP3 export, and multi-room LIVE WAV fan-out.",
+      "tab": "ha",
+      "section": "integration",
+      "version": "v1.0.7",
+      "updatedAt": "2026-12-28T19:02:48Z",
+      "repoUrl": "https://github.com/neural-tinker/aether-noise",
+      "demoUrl": "https://neural-tinker.github.io/aether-noise/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-noise/main/dist/aether-noise-story.gif",
+      "stars": 0
+    },
+    {
+      "slug": "paper-trail",
+      "name": "Paper Trail",
+      "description": "Digital purchase file cabinet for household receipts, manuals, warranties, and after-service lookup.",
+      "tab": "ha",
+      "section": "integration",
+      "version": "v1.0.7",
+      "updatedAt": "2026-12-27T00:01:56Z",
+      "repoUrl": "https://github.com/neural-tinker/paper-trail",
+      "demoUrl": "https://neural-tinker.github.io/paper-trail/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/paper-trail/main/dist/paper-trail-story.gif",
+      "stars": 0
+    },
+    {
+      "slug": "rest-less",
+      "name": "RESTless Commands",
+      "description": "UI-managed outbound REST command console with live diagnostics and template variable triggers.",
+      "tab": "ha",
+      "section": "integration",
+      "version": "v1.0.5",
+      "updatedAt": "2026-12-18T04:05:22Z",
+      "repoUrl": "https://github.com/neural-tinker/rest-less",
+      "demoUrl": "https://neural-tinker.github.io/rest-less/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/rest-less/main/dist/rest-less-story.gif",
+      "stars": 0
+    },
+    {
+      "slug": "home-chronicle",
+      "name": "HomeChronicle",
+      "description": "Household RPG streaks, achievements, On This Day almanac, and Appliance Group Chat.",
+      "tab": "ha",
+      "section": "integration",
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-17T00:34:07Z",
+      "repoUrl": "https://github.com/neural-tinker/home-chronicle",
+      "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/dist/home-chronicle-story.gif",
+      "stars": 0
+    },
+    {
+      "slug": "aisle-flow",
+      "name": "Aisle Flow",
+      "description": "Multi-store shared grocery list card with custom aisles, offline staple lookup, household history, and real-time household sync.",
+      "tab": "ha",
+      "section": "integration",
+      "version": "v2.0.6",
+      "updatedAt": "2026-12-15T03:16:06Z",
+      "repoUrl": "https://github.com/neural-tinker/aisle-flow",
+      "demoUrl": "https://neural-tinker.github.io/aisle-flow/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/dist/aisle-flow-story.gif",
+      "stars": 0
+    },
+    {
+      "slug": "prism-metrics",
+      "name": "Prism Metrics",
+      "description": "7-card zero-helper Home Assistant visual telemetry suite (Bar, Gauge, Sparkline, Radial, Stat, Stack & Bullet) with 2D/3D styling and 3-tier severity coloring.",
+      "tab": "ha",
+      "section": "card",
+      "version": "v1.1.3",
+      "updatedAt": "2026-12-13T21:36:29Z",
+      "repoUrl": "https://github.com/neural-tinker/prism-metrics",
+      "demoUrl": "https://neural-tinker.github.io/prism-metrics/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/prism-metrics/main/dist/prism-metrics-story.gif",
+      "stars": 1
+    },
+    {
+      "slug": "room-snap",
+      "name": "RoomSnap",
+      "description": "Casual-first 2.5D isometric wireframe floorplan and single-room spatial dashboard.",
+      "tab": "ha",
+      "section": "card",
+      "version": "v1.0.4",
+      "updatedAt": "2026-12-07T23:25:19Z",
+      "repoUrl": "https://github.com/neural-tinker/room-snap",
+      "demoUrl": "https://neural-tinker.github.io/room-snap/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/room-snap-story.gif",
+      "stars": 0
+    },
+    {
+      "slug": "endless-roadtrip",
+      "name": "Endless Roadtrip",
+      "description": "Continuous first-person WebGL 2 POV Jeep roadtrip ambient screensaver with zero helpers.",
+      "tab": "ha",
+      "section": "card",
+      "version": "v1.0.1",
+      "updatedAt": "2026-11-28T19:58:06Z",
+      "repoUrl": "https://github.com/neural-tinker/endless-roadtrip",
+      "demoUrl": null,
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/endless-roadtrip-story.gif",
+      "stars": 0
+    }
+  ]
+}
