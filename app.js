@@ -17,6 +17,11 @@ const PUZZLE_ICON =
   '<path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5A2.5 2.5 0 0 0 10.5 1 2.5 2.5 0 0 0 8 3.5V5H4a2 2 0 0 0-2 2v3.8h1.5c1.5 0 2.7 1.2 2.7 2.7S5 16.2 3.5 16.2H2V20a2 2 0 0 0 2 2h3.8v-1.5c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z"/>' +
   "</svg>";
 
+const CHEVRON_ICON =
+  '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
+  '<path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42Z"/>' +
+  "</svg>";
+
 const PWA_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
   '<path d="M16 20h4v-4h-4m0-2h4v-4h-4m-6-2h4V4h-4m6 4h4V4h-4m-6 10h4v-4h-4m-6 4h4v-4H4m0 10h4v-4H4m6 4h4v-4h-4M4 8h4V4H4v4Z"/>' +
@@ -202,7 +207,7 @@ function setupMediaPlayback(container) {
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   for (const mediaEl of mediaNodes) {
-    const hoverTarget = mediaEl.closest(".project-card, .integration-tile") || mediaEl;
+    const hoverTarget = mediaEl.closest(".project-card") || mediaEl;
 
     mediaEl.addEventListener("click", () => {
       openLightbox(mediaEl.dataset.title, mediaEl.dataset.gif);
@@ -249,6 +254,12 @@ function setupMediaPlayback(container) {
   }
 }
 
+function sectionBadgeIcon(section) {
+  if (section === "integration") return PUZZLE_ICON;
+  if (section === "card") return LOVELACE_ICON;
+  return "";
+}
+
 function renderRecentStrip(items) {
   const recent = items.slice(0, 3);
   if (!recent.length) return "";
@@ -258,9 +269,11 @@ function renderRecentStrip(items) {
       <span class="recent-lead" title="Recently updated">${HISTORY_ICON}</span>
       ${recent
         .map((item) => {
+          const icon = sectionBadgeIcon(item.section);
           const meta = [item.version, formatShortDate(item.updatedAt)].filter(Boolean).join(" · ");
           return `
             <a class="recent-chip" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer">
+              ${icon ? `<span class="recent-chip-icon">${icon}</span>` : ""}
               <span class="recent-chip-name">${esc(item.name)}</span>
               ${meta ? `<span class="recent-chip-meta">${esc(meta)}</span>` : ""}
             </a>
@@ -286,7 +299,19 @@ function renderActionBar(item, owner, hacsCategory) {
   `;
 }
 
-function renderHaCardTile(item, owner) {
+function renderProjectCard(item, owner) {
+  const isIntegration = item.section === "integration";
+  const hacsCategory = isIntegration ? "integration" : "plugin";
+  const hasBrandImg = isIntegration && Boolean(item.iconUrl);
+
+  const appIconHtml = hasBrandImg
+    ? `<span class="card-app-icon has-img"><img src="${esc(item.iconUrl)}" alt="" loading="lazy"></span>`
+    : `<span class="card-app-icon">${LOVELACE_ICON}</span>`;
+
+  const fallbackMediaHtml = hasBrandImg
+    ? `<div class="card-media-fallback has-brand-img"><img class="card-media-fallback-img" src="${esc(item.iconUrl)}" alt="${esc(item.name)}" loading="lazy"></div>`
+    : `<div class="card-media-fallback">${LOVELACE_ICON}</div>`;
+
   const mediaHtml = item.poster
     ? `
       <div class="card-media" data-poster="${esc(item.poster)}" data-gif="${esc(item.gifUrl || "")}" data-title="${esc(item.name)}">
@@ -300,7 +325,7 @@ function renderHaCardTile(item, owner) {
         }
       </div>
     `
-    : `<div class="card-media"><div class="card-media-fallback">${LOVELACE_ICON}</div></div>`;
+    : `<div class="card-media">${fallbackMediaHtml}</div>`;
 
   return `
     <article class="project-card">
@@ -308,7 +333,7 @@ function renderHaCardTile(item, owner) {
       <div class="card-body">
         <div class="card-head">
           <a class="card-repo-link" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(item.name)}">
-            <span class="card-app-icon">${LOVELACE_ICON}</span>
+            ${appIconHtml}
             <h3 class="card-title">${esc(item.name)}</h3>
           </a>
           ${
@@ -318,50 +343,26 @@ function renderHaCardTile(item, owner) {
           }
         </div>
         ${item.description ? `<p class="card-desc">${esc(item.description)}</p>` : ""}
-        ${renderActionBar(item, owner, "plugin")}
+        ${renderActionBar(item, owner, hacsCategory)}
       </div>
     </article>
   `;
 }
 
-function renderHaIntegrationTile(item, owner) {
-  const iconHtml = item.iconUrl
-    ? `<img src="${esc(item.iconUrl)}" alt="" loading="lazy">`
-    : LOVELACE_ICON;
-
-  const thumbHtml = item.poster
-    ? `
-      <div class="card-media integration-thumb" data-poster="${esc(item.poster)}" data-gif="${esc(item.gifUrl || "")}" data-title="${esc(item.name)}" title="Expand preview">
-        <img src="${esc(item.poster)}" alt="${esc(item.name)}" loading="lazy">
-        ${item.gifUrl ? '<span class="media-spinner" aria-hidden="true"></span>' : ""}
-        ${item.gifUrl ? '<span class="media-badge">GIF</span>' : ""}
-      </div>
-    `
-    : "";
-
+function renderCollapsibleSection(label, icon, items, owner) {
+  if (!items.length) return "";
   return `
-    <article class="integration-tile">
-      <div class="integration-top">
-        <a class="integration-app-icon ${item.iconUrl ? "" : "is-fallback"}" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.name)}">
-          ${iconHtml}
-        </a>
-        <div class="integration-info">
-          <div class="integration-head">
-            <a class="integration-title-link" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(item.name)}">
-              <h3 class="card-title">${esc(item.name)}</h3>
-            </a>
-            ${
-              item.version
-                ? `<a class="version-pill" href="${esc(releaseUrl(item.repoUrl, item.version))}" target="_blank" rel="noopener noreferrer" title="Release notes">${esc(item.version)}</a>`
-                : ""
-            }
-          </div>
-          ${item.description ? `<p class="card-desc">${esc(item.description)}</p>` : ""}
-        </div>
-        ${thumbHtml}
+    <details class="section-block" open>
+      <summary class="section-header">
+        <span class="section-chevron">${CHEVRON_ICON}</span>
+        <span class="section-header-icon">${icon}</span>
+        <span>${esc(label)}</span>
+        <span class="section-count">${items.length}</span>
+      </summary>
+      <div class="cards-grid">
+        ${items.map((item) => renderProjectCard(item, owner)).join("")}
       </div>
-      ${renderActionBar(item, owner, "integration")}
-    </article>
+    </details>
   `;
 }
 
@@ -406,36 +407,8 @@ async function init() {
     if (tabId === "ha") {
       const cards = tabItems.filter((i) => i.section === "card");
       const integrations = tabItems.filter((i) => i.section === "integration");
-
-      if (cards.length) {
-        html += `
-          <section class="section-block" aria-label="Lovelace Cards">
-            <h2 class="section-header">
-              <span class="section-header-icon">${LOVELACE_ICON}</span>
-              <span>Cards</span>
-              <span class="section-count">${cards.length}</span>
-            </h2>
-            <div class="cards-grid">
-              ${cards.map((item) => renderHaCardTile(item, owner)).join("")}
-            </div>
-          </section>
-        `;
-      }
-
-      if (integrations.length) {
-        html += `
-          <section class="section-block" aria-label="Custom Integrations">
-            <h2 class="section-header">
-              <span class="section-header-icon">${PUZZLE_ICON}</span>
-              <span>Integrations</span>
-              <span class="section-count">${integrations.length}</span>
-            </h2>
-            <div class="integrations-grid">
-              ${integrations.map((item) => renderHaIntegrationTile(item, owner)).join("")}
-            </div>
-          </section>
-        `;
-      }
+      html += renderCollapsibleSection("Cards", LOVELACE_ICON, cards, owner);
+      html += renderCollapsibleSection("Integrations", PUZZLE_ICON, integrations, owner);
     }
 
     main.innerHTML = html;
