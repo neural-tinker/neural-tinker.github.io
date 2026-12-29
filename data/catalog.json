@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T23:55:41.408Z",
+  "generatedAt": "2026-12-29T02:16:13.060Z",
   "owner": "neural-tinker",
   "items": [
     {
@@ -13,6 +13,8 @@
       "repoUrl": "https://github.com/neural-tinker/aether-piano",
       "demoUrl": "https://neural-tinker.github.io/aether-piano/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-piano/main/dist/aether-piano-story.gif",
+      "poster": "media/aether-piano.webp",
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aether-piano/main/custom_components/aether_piano/brand/icon@2x.png",
       "stars": 0
     },
     {
@@ -26,6 +28,8 @@
       "repoUrl": "https://github.com/neural-tinker/aether-noise",
       "demoUrl": "https://neural-tinker.github.io/aether-noise/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-noise/main/dist/aether-noise-story.gif",
+      "poster": "media/aether-noise.webp",
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aether-noise/main/custom_components/aether_noise/brand/icon@2x.png",
       "stars": 0
     },
     {
@@ -39,6 +43,8 @@
       "repoUrl": "https://github.com/neural-tinker/paper-trail",
       "demoUrl": "https://neural-tinker.github.io/paper-trail/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/paper-trail/main/dist/paper-trail-story.gif",
+      "poster": "media/paper-trail.webp",
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/paper-trail/main/custom_components/paper_trail/brand/icon@2x.png",
       "stars": 0
     },
     {
@@ -52,6 +58,8 @@
       "repoUrl": "https://github.com/neural-tinker/rest-less",
       "demoUrl": "https://neural-tinker.github.io/rest-less/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/rest-less/main/dist/rest-less-story.gif",
+      "poster": "media/rest-less.webp",
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/rest-less/main/custom_components/rest_less/brand/icon@2x.png",
       "stars": 0
     },
     {
@@ -65,6 +73,8 @@
       "repoUrl": "https://github.com/neural-tinker/home-chronicle",
       "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/dist/home-chronicle-story.gif",
+      "poster": "media/home-chronicle.webp",
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/custom_components/home_chronicle/brand/icon@2x.png",
       "stars": 0
     },
     {
@@ -78,6 +88,8 @@
       "repoUrl": "https://github.com/neural-tinker/aisle-flow",
       "demoUrl": "https://neural-tinker.github.io/aisle-flow/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/dist/aisle-flow-story.gif",
+      "poster": "media/aisle-flow.webp",
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/custom_components/aisle_flow/brand/icon@2x.png",
       "stars": 0
     },
     {
@@ -91,6 +103,8 @@
       "repoUrl": "https://github.com/neural-tinker/prism-metrics",
       "demoUrl": "https://neural-tinker.github.io/prism-metrics/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/prism-metrics/main/dist/prism-metrics-story.gif",
+      "poster": "media/prism-metrics.webp",
+      "iconUrl": null,
       "stars": 1
     },
     {
@@ -104,6 +118,8 @@
       "repoUrl": "https://github.com/neural-tinker/room-snap",
       "demoUrl": "https://neural-tinker.github.io/room-snap/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/room-snap-story.gif",
+      "poster": "media/room-snap.webp",
+      "iconUrl": null,
       "stars": 0
     },
     {
@@ -117,6 +133,8 @@
       "repoUrl": "https://github.com/neural-tinker/endless-roadtrip",
       "demoUrl": null,
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/endless-roadtrip-story.gif",
+      "poster": "media/endless-roadtrip.webp",
+      "iconUrl": null,
       "stars": 0
     }
   ]
