@@ -109,7 +109,7 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   color: var(--on-surface);
   text-decoration: none;
   font-size: 1.125rem;
@@ -118,14 +118,14 @@ body {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--primary-container);
-  color: var(--on-primary-container);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--primary);
+  transition: color 0.2s ease;
 }
 
 .app-bar-actions {
@@ -155,7 +155,7 @@ body {
   outline: none;
 }
 
-/* MD3 Primary Tabs (flush-left aligned at 0px) */
+/* MD3 Primary Tabs (20px icon flush-left at 0px) */
 .tabs-bar {
   max-width: 1120px;
   margin: 0 auto;
@@ -177,7 +177,7 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   padding: 0.75rem 0.75rem 0.75rem 0;
   border: 0;
   background: transparent;
@@ -217,6 +217,7 @@ body {
   justify-content: center;
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
 }
 
 .tab-count {
@@ -281,7 +282,7 @@ body {
   gap: 0.4rem;
 }
 
-/* Recently Updated Strip (flush-left aligned at 0px) */
+/* Recently Updated Strip (20px icon flush-left at 0px) */
 .recent-strip {
   display: flex;
   align-items: center;
@@ -300,11 +301,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--surface-container-high);
   color: var(--primary);
 }
 
@@ -351,7 +350,7 @@ body {
   font-size: 0.78rem;
 }
 
-/* Collapsible Sections (chevron flush-left aligned at 0px) */
+/* Collapsible Sections (20px chevron flush-left at 0px) */
 .section-block {
   margin-bottom: 2rem;
 }
@@ -359,7 +358,7 @@ body {
 .section-header {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin: 0 0 1rem;
   padding: 0.25rem 0.6rem 0.25rem 0;
   border-radius: 10px;
@@ -390,8 +389,8 @@ body {
 .section-chevron {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-  width: 16px;
+  justify-content: center;
+  width: 20px;
   height: 20px;
   flex-shrink: 0;
   color: var(--on-surface-variant);
