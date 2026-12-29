@@ -155,7 +155,7 @@ body {
   outline: none;
 }
 
-/* MD3 Primary Tabs */
+/* MD3 Primary Tabs (9px left pad + 18px icon = 18px center, aligned with 36px brand-mark) */
 .tabs-bar {
   max-width: 1120px;
   margin: 0 auto;
@@ -177,8 +177,8 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.75rem 1rem;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 0.75rem 9px;
   border: 0;
   background: transparent;
   color: var(--on-surface-variant);
@@ -204,7 +204,7 @@ body {
 .tab-btn[aria-selected="true"]::after {
   content: "";
   position: absolute;
-  left: 1rem;
+  left: 9px;
   right: 1rem;
   bottom: 0;
   height: 3px;
@@ -215,6 +215,9 @@ body {
 .tab-icon {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
 }
 
 .tab-count {
@@ -279,7 +282,7 @@ body {
   gap: 0.4rem;
 }
 
-/* Recently Updated Strip */
+/* Recently Updated Strip (36px lead icon = 18px center) */
 .recent-strip {
   display: flex;
   align-items: center;
@@ -298,8 +301,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   border-radius: 999px;
   background: var(--surface-container-high);
@@ -328,6 +331,18 @@ body {
   outline: none;
 }
 
+.recent-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--primary);
+}
+
+.recent-chip-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
 .recent-chip-name {
   font-weight: 600;
 }
@@ -337,23 +352,62 @@ body {
   font-size: 0.78rem;
 }
 
-/* Section Headers */
+/* Collapsible Sections (36px chevron slot = 18px center) */
 .section-block {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 
 .section-header {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   margin: 0 0 1rem;
+  padding: 0.2rem 0.5rem 0.2rem 0;
+  border-radius: 12px;
   color: var(--on-surface);
   font-size: 1rem;
   font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  width: fit-content;
+  transition: background-color 0.15s ease;
+}
+
+.section-header::-webkit-details-marker {
+  display: none;
+}
+
+.section-header:hover,
+.section-header:focus-visible {
+  background: var(--surface-container);
+  outline: none;
+}
+
+.section-block:not([open]) .section-header {
+  margin-bottom: 0;
+}
+
+.section-chevron {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--on-surface-variant);
+}
+
+.section-chevron svg {
+  transition: transform 0.18s ease;
+}
+
+.section-block[open] > .section-header .section-chevron svg {
+  transform: rotate(90deg);
 }
 
 .section-header-icon {
   display: inline-flex;
+  align-items: center;
   color: var(--primary);
 }
 
@@ -366,7 +420,7 @@ body {
   color: var(--on-surface-variant);
 }
 
-/* HA Cards Grid */
+/* Unified Project Grid (Cards & Integrations share exact sizing) */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -410,6 +464,18 @@ body {
   place-items: center;
   color: var(--on-surface-variant);
   opacity: 0.45;
+  cursor: default;
+}
+
+.card-media-fallback.has-brand-img {
+  opacity: 1;
+}
+
+.card-media-fallback-img {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain !important;
+  opacity: 0.85;
 }
 
 .media-badge {
@@ -534,6 +600,19 @@ body {
   border-radius: 10px;
   background: var(--primary-container);
   color: var(--on-primary-container);
+  overflow: hidden;
+}
+
+.card-app-icon.has-img {
+  background: var(--surface-container-high);
+  padding: 4px;
+}
+
+.card-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .card-title {
@@ -629,129 +708,6 @@ body {
   background: var(--demo-bg);
   color: var(--demo-fg);
   padding: 0 1rem;
-}
-
-/* HA Integrations Compact Outlined Shelf */
-.integrations-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1rem;
-}
-
-.integration-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 1rem 1.1rem;
-  border-radius: 18px;
-  border: 1px solid var(--outline-variant);
-  background: var(--surface);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.integration-tile:hover {
-  border-color: var(--primary);
-  background: var(--surface-container);
-}
-
-.integration-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-}
-
-.integration-app-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background: var(--surface-container-high);
-  color: var(--on-primary-container);
-  overflow: hidden;
-  padding: 5px;
-  text-decoration: none;
-}
-
-.integration-app-icon.is-fallback {
-  background: var(--primary-container);
-}
-
-.integration-app-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.integration-info {
-  min-width: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.integration-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.integration-title-link {
-  min-width: 0;
-  flex: 1;
-  color: inherit;
-  text-decoration: none;
-}
-
-.integration-title-link:hover .card-title,
-.integration-title-link:focus-visible .card-title {
-  color: var(--primary);
-  text-decoration: underline;
-}
-
-.integration-title-link:focus-visible {
-  outline: none;
-}
-
-.integration-thumb {
-  width: 112px;
-  flex-shrink: 0;
-  border-radius: 10px;
-}
-
-.integration-thumb .media-badge {
-  left: 0.35rem;
-  bottom: 0.35rem;
-  padding: 0.08rem 0.35rem;
-  font-size: 0.62rem;
-}
-
-.integration-thumb .media-spinner {
-  width: 28px;
-  height: 28px;
-}
-
-.integration-thumb .media-spinner::after {
-  width: 14px;
-  height: 14px;
-}
-
-.integration-tile .card-actions {
-  padding-top: 0;
-}
-
-@media (max-width: 480px) {
-  .integrations-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .integration-thumb {
-    width: 88px;
-  }
 }
 
 /* Native Lightbox Dialog */
