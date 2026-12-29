@@ -37,16 +37,6 @@ const PLAY_ICON =
   '<path d="M8 5.14v14l11-7-11-7Z"/>' +
   "</svg>";
 
-const GITHUB_ICON =
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
-  '<path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>' +
-  "</svg>";
-
-const HACS_DOWNLOAD_ICON =
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
-  '<path d="M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7 7-7Z"/>' +
-  "</svg>";
-
 const EXPAND_ICON =
   '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">' +
   '<path d="M10 21v-2H6.41l4.5-4.5-1.41-1.41-4.5 4.5V14H3v7h7m11-11V3h-7v2h3.59l-4.5 4.5 1.41 1.41 4.5-4.5V10h2Z"/>' +
@@ -56,6 +46,8 @@ const CLOSE_ICON =
   '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
   '<path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/>' +
   "</svg>";
+
+const HACS_BADGE_SRC = "https://my.home-assistant.io/badges/hacs_repository.svg";
 
 const TAB_CONFIG = [
   { id: "ha", label: "Home Assistant", icon: HA_ICON },
@@ -67,6 +59,7 @@ const SUN_ICON = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 
 const MOON_ICON = '<path d="M12.3 2a10 10 0 1 0 9.7 12.2 1 1 0 0 0-1.3-1.15A7.5 7.5 0 0 1 10.95 3.3 1 1 0 0 0 12.3 2z"/>';
 
 let activeObserver = null;
+const loadedGifs = new Set();
 
 function esc(str = "") {
   return String(str).replace(/[&<>"']/g, (c) => ({
@@ -113,6 +106,10 @@ function hacsUrl(owner, slug, category) {
   return `https://my.home-assistant.io/redirect/hacs_repository/?owner=${encodeURIComponent(owner)}&repository=${encodeURIComponent(slug)}&category=${category}`;
 }
 
+function releaseUrl(repoUrl, version) {
+  return `${repoUrl}/releases/tag/${encodeURIComponent(version)}`;
+}
+
 function ensureLightbox() {
   let dialog = document.getElementById("gif-lightbox");
   if (dialog) return dialog;
@@ -151,10 +148,40 @@ function openLightbox(title, gifUrl) {
 
 function setMediaPlaying(mediaEl, play) {
   const img = mediaEl.querySelector("img");
-  if (!img || !mediaEl.dataset.gif) return;
-  const nextSrc = play ? mediaEl.dataset.gif : mediaEl.dataset.poster;
-  if (img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
-  mediaEl.classList.toggle("is-playing", play);
+  const gifUrl = mediaEl.dataset.gif;
+  const posterUrl = mediaEl.dataset.poster;
+  if (!img || !gifUrl) return;
+
+  const token = String(Number(mediaEl.dataset.loadToken || 0) + 1);
+  mediaEl.dataset.loadToken = token;
+
+  if (!play) {
+    mediaEl.classList.remove("is-loading", "is-playing");
+    if (img.getAttribute("src") !== posterUrl) img.setAttribute("src", posterUrl);
+    return;
+  }
+
+  if (loadedGifs.has(gifUrl)) {
+    mediaEl.classList.remove("is-loading");
+    mediaEl.classList.add("is-playing");
+    if (img.getAttribute("src") !== gifUrl) img.setAttribute("src", gifUrl);
+    return;
+  }
+
+  mediaEl.classList.add("is-loading");
+  const preloader = new Image();
+  preloader.onload = () => {
+    loadedGifs.add(gifUrl);
+    if (mediaEl.dataset.loadToken !== token) return;
+    mediaEl.classList.remove("is-loading");
+    mediaEl.classList.add("is-playing");
+    img.setAttribute("src", gifUrl);
+  };
+  preloader.onerror = () => {
+    if (mediaEl.dataset.loadToken !== token) return;
+    mediaEl.classList.remove("is-loading");
+  };
+  preloader.src = gifUrl;
 }
 
 function setupMediaPlayback(container) {
@@ -172,14 +199,8 @@ function setupMediaPlayback(container) {
   for (const mediaEl of mediaNodes) {
     const card = mediaEl.closest(".project-card");
 
-    mediaEl.addEventListener("click", (e) => {
-      const expandBtn = e.target.closest(".media-expand-btn");
-      if (expandBtn) {
-        e.stopPropagation();
-        openLightbox(mediaEl.dataset.title, mediaEl.dataset.gif);
-        return;
-      }
-      setMediaPlaying(mediaEl, !mediaEl.classList.contains("is-playing"));
+    mediaEl.addEventListener("click", () => {
+      openLightbox(mediaEl.dataset.title, mediaEl.dataset.gif);
     });
 
     if (canHover && !reducedMotion && card) {
@@ -188,7 +209,6 @@ function setupMediaPlayback(container) {
     }
   }
 
-  // Mobile / touch: autoplay whichever single card is centered in the viewport
   if (!canHover && !reducedMotion) {
     const visible = new Set();
     const updateCentered = () => {
@@ -233,10 +253,9 @@ function renderRecentStrip(items) {
       <span class="recent-lead" title="Recently updated">${HISTORY_ICON}</span>
       ${recent
         .map((item) => {
-          const href = item.demoUrl || item.repoUrl;
           const meta = [item.version, formatShortDate(item.updatedAt)].filter(Boolean).join(" · ");
           return `
-            <a class="recent-chip" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
+            <a class="recent-chip" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer">
               <span class="recent-chip-name">${esc(item.name)}</span>
               ${meta ? `<span class="recent-chip-meta">${esc(meta)}</span>` : ""}
             </a>
@@ -252,6 +271,7 @@ function renderHaCardTile(item, owner) {
     ? `
       <div class="card-media" data-poster="${esc(item.poster)}" data-gif="${esc(item.gifUrl || "")}" data-title="${esc(item.name)}">
         <img src="${esc(item.poster)}" alt="${esc(item.name)}" loading="lazy">
+        ${item.gifUrl ? '<span class="media-spinner" aria-hidden="true"></span>' : ""}
         ${item.gifUrl ? '<span class="media-badge">GIF</span>' : ""}
         ${
           item.gifUrl
@@ -267,11 +287,15 @@ function renderHaCardTile(item, owner) {
       ${mediaHtml}
       <div class="card-body">
         <div class="card-head">
-          <span class="card-app-icon">${LOVELACE_ICON}</span>
-          <div class="card-title-wrap">
-            <h3 class="card-title" title="${esc(item.name)}">${esc(item.name)}</h3>
-            ${item.version ? `<span class="version-pill">${esc(item.version)}</span>` : ""}
-          </div>
+          <a class="card-repo-link" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(item.name)}">
+            <span class="card-app-icon">${LOVELACE_ICON}</span>
+            <h3 class="card-title">${esc(item.name)}</h3>
+          </a>
+          ${
+            item.version
+              ? `<a class="version-pill" href="${esc(releaseUrl(item.repoUrl, item.version))}" target="_blank" rel="noopener noreferrer" title="Release notes">${esc(item.version)}</a>`
+              : ""
+          }
         </div>
         ${item.description ? `<p class="card-desc">${esc(item.description)}</p>` : ""}
         <div class="card-actions">
@@ -280,10 +304,9 @@ function renderHaCardTile(item, owner) {
               ? `<a class="btn-filled" href="${esc(item.demoUrl)}" target="_blank" rel="noopener noreferrer">${PLAY_ICON}<span>Demo</span></a>`
               : ""
           }
-          <div class="card-icon-actions">
-            <a class="tonal-icon-btn" href="${esc(hacsUrl(owner, item.slug, "plugin"))}" target="_blank" rel="noopener noreferrer" aria-label="Open in HACS" title="HACS">${HACS_DOWNLOAD_ICON}</a>
-            <a class="tonal-icon-btn" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">${GITHUB_ICON}</a>
-          </div>
+          <a class="hacs-badge-link" href="${esc(hacsUrl(owner, item.slug, "plugin"))}" target="_blank" rel="noopener noreferrer" title="Open repository in HACS">
+            <img src="${HACS_BADGE_SRC}" alt="Open repository in HACS" loading="lazy">
+          </a>
         </div>
       </div>
     </article>
