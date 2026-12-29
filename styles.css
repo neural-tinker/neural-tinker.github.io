@@ -14,6 +14,10 @@
   --on-primary-container: #001e30;
   --secondary-container: #d3e5f5;
   --on-secondary-container: #0c1d29;
+
+  /* Live Demo Pill (MD3 Green) */
+  --demo-bg: #1b6d3f;
+  --demo-fg: #ffffff;
 }
 
 /* Per-tab dynamic color seeds (Light) */
@@ -48,6 +52,9 @@
   --on-primary-container: #cbe6ff;
   --secondary-container: #384956;
   --on-secondary-container: #d3e5f5;
+
+  --demo-bg: #7dd99b;
+  --demo-fg: #00391b;
 }
 
 :root[data-theme="dark"][data-tab="pwa"] {
@@ -205,6 +212,11 @@ body {
   background: var(--primary);
 }
 
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
 .tab-count {
   font-size: 0.75rem;
   padding: 0.1rem 0.45rem;
@@ -265,11 +277,6 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-}
-
-.tab-icon {
-  display: inline-flex;
-  align-items: center;
 }
 
 /* Recently Updated Strip */
@@ -579,8 +586,10 @@ body {
 .btn-filled {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.95rem;
+  height: 32px;
+  padding: 0 0.95rem;
   border-radius: 999px;
   background: var(--primary);
   color: var(--on-primary);
@@ -594,6 +603,12 @@ body {
 .btn-filled:focus-visible {
   filter: brightness(1.08);
   outline: none;
+}
+
+.btn-demo {
+  background: var(--demo-bg);
+  color: var(--demo-fg);
+  padding: 0 1rem;
 }
 
 .hacs-badge-link {
