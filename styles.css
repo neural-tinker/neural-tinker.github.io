@@ -92,11 +92,13 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
+  width: 100%;
   background: var(--surface);
   border-bottom: 1px solid var(--outline-variant);
 }
 
 .app-bar-inner {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0.75rem 1.25rem;
@@ -109,7 +111,9 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
   color: var(--on-surface);
   text-decoration: none;
   font-size: 1.125rem;
@@ -117,15 +121,23 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* 24x24 Left-Rail Slot #1: GitHub Avatar */
 .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
-  color: var(--primary);
-  transition: color 0.2s ease;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-high);
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .app-bar-actions {
@@ -139,6 +151,7 @@ body {
   place-items: center;
   width: 40px;
   height: 40px;
+  margin: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -155,8 +168,9 @@ body {
   outline: none;
 }
 
-/* MD3 Primary Tabs (20px icon flush-left at 0px) */
+/* MD3 Primary Tabs */
 .tabs-bar {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.25rem;
@@ -164,7 +178,7 @@ body {
 
 .tabs-inner {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -177,9 +191,12 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 0.75rem 0.75rem 0;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.75rem 0.5rem 0.75rem 0;
   border: 0;
+  appearance: none;
+  -webkit-appearance: none;
   background: transparent;
   color: var(--on-surface-variant);
   font: inherit;
@@ -187,8 +204,7 @@ body {
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  border-radius: 12px 12px 0 0;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .tab-btn:hover {
@@ -204,20 +220,25 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  right: 0.75rem;
+  right: 0.5rem;
   bottom: 0;
   height: 3px;
   border-radius: 3px 3px 0 0;
   background: var(--primary);
 }
 
+/* 24x24 Left-Rail Slot #2: Tab Icon */
 .tab-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
+}
+
+.tab-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
 .tab-count {
@@ -262,11 +283,13 @@ body {
 
 /* Footer */
 .site-footer {
+  width: 100%;
   border-top: 1px solid var(--outline-variant);
   background: var(--surface);
 }
 
 .footer-inner {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: 1rem 1.25rem;
@@ -282,14 +305,14 @@ body {
   gap: 0.4rem;
 }
 
-/* Recently Updated Strip (20px icon flush-left at 0px) */
+/* Recently Updated Strip */
 .recent-strip {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.75rem;
+  gap: 0.65rem;
+  margin: 0 0 1.75rem;
+  padding: 0 0 0.25rem;
   overflow-x: auto;
-  padding-bottom: 0.25rem;
   scrollbar-width: none;
 }
 
@@ -297,14 +320,19 @@ body {
   display: none;
 }
 
+/* 24x24 Left-Rail Slot #3: Symmetric Clock Icon */
 .recent-lead {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   color: var(--primary);
+}
+
+.recent-lead svg {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
 .recent-chip {
@@ -350,15 +378,16 @@ body {
   font-size: 0.78rem;
 }
 
-/* Collapsible Sections (20px chevron flush-left at 0px) */
+/* Collapsible Sections */
 .section-block {
-  margin-bottom: 2rem;
+  margin: 0 0 2rem;
+  padding: 0;
 }
 
 .section-header {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   margin: 0 0 1rem;
   padding: 0.25rem 0.6rem 0.25rem 0;
   border-radius: 10px;
@@ -386,17 +415,24 @@ body {
   margin-bottom: 0;
 }
 
+/* 24x24 Left-Rail Slot #4: Circled Collapse Chevron */
 .section-chevron {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   color: var(--on-surface-variant);
+  transition: color 0.15s ease;
+}
+
+.section-header:hover .section-chevron {
+  color: var(--primary);
 }
 
 .section-chevron svg {
+  display: block;
+  width: 24px;
+  height: 24px;
   transition: transform 0.18s ease;
 }
 
