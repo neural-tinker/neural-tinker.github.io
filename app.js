@@ -8,18 +8,18 @@ const HA_ICON =
   "</svg>";
 
 const LOVELACE_ICON =
-  '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
+  '<svg viewBox="3 3 18 18" width="20" height="20" fill="currentColor" aria-hidden="true">' +
   '<path d="M3 3h8v10H3V3zm10 0h8v6h-8V3zM3 15h8v6H3v-6zm10-4h8v10h-8V11z"/>' +
   "</svg>";
 
 const PUZZLE_ICON =
-  '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
+  '<svg viewBox="2 1 21 21" width="20" height="20" fill="currentColor" aria-hidden="true">' +
   '<path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5A2.5 2.5 0 0 0 10.5 1 2.5 2.5 0 0 0 8 3.5V5H4a2 2 0 0 0-2 2v3.8h1.5c1.5 0 2.7 1.2 2.7 2.7S5 16.2 3.5 16.2H2V20a2 2 0 0 0 2 2h3.8v-1.5c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z"/>' +
   "</svg>";
 
 const CHEVRON_ICON =
-  '<svg viewBox="6 6 12 12" width="16" height="16" fill="currentColor" aria-hidden="true">' +
-  '<path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.42Z"/>' +
+  '<svg viewBox="5 5 14 14" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M9 6l6 6-6 6"/>' +
   "</svg>";
 
 const PWA_ICON =
@@ -38,7 +38,7 @@ const SYNC_ICON =
   "</svg>";
 
 const HISTORY_ICON =
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
+  '<svg viewBox="1 1.5 21 21" width="20" height="20" fill="currentColor" aria-hidden="true">' +
   '<path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08V8M13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.896 8.896 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9Z"/>' +
   "</svg>";
 
