@@ -82,6 +82,13 @@ function esc(str = "") {
   }[c]));
 }
 
+function sortByName(a, b) {
+  return (a.name || "").localeCompare(b.name || "", undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+}
+
 function initTheme() {
   const root = document.documentElement;
   const saved = localStorage.getItem("theme");
@@ -385,7 +392,7 @@ async function init() {
   const owner = catalog.owner || "Projects";
   document.title = `@${owner}`;
   document.getElementById("brand-handle").textContent = `@${owner}`;
-  document.getElementById("github-profile-link").href = `https://github.com/${owner}`;
+  document.getElementById("brand-link").href = `https://github.com/${owner}`;
   renderSyncFooter(catalog.generatedAt);
 
   const items = catalog.items || [];
@@ -406,10 +413,14 @@ async function init() {
     let html = renderRecentStrip(items);
 
     if (tabId === "ha") {
-      const cards = tabItems.filter((i) => i.section === "card");
-      const integrations = tabItems.filter((i) => i.section === "integration");
+      const cards = tabItems.filter((i) => i.section === "card").sort(sortByName);
+      const integrations = tabItems.filter((i) => i.section === "integration").sort(sortByName);
       html += renderCollapsibleSection("Cards", LOVELACE_ICON, cards, owner);
       html += renderCollapsibleSection("Integrations", PUZZLE_ICON, integrations, owner);
+    } else {
+      const sorted = [...tabItems].sort(sortByName);
+      const tabMeta = TAB_CONFIG.find((t) => t.id === tabId);
+      html += renderCollapsibleSection(tabMeta?.label || tabId, tabMeta?.icon || "", sorted, owner);
     }
 
     main.innerHTML = html;
