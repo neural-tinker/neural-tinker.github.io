@@ -12,6 +12,11 @@ const LOVELACE_ICON =
   '<path d="M3 3h8v10H3V3zm10 0h8v6h-8V3zM3 15h8v6H3v-6zm10-4h8v10h-8V11z"/>' +
   "</svg>";
 
+const PUZZLE_ICON =
+  '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' +
+  '<path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5A2.5 2.5 0 0 0 10.5 1 2.5 2.5 0 0 0 8 3.5V5H4a2 2 0 0 0-2 2v3.8h1.5c1.5 0 2.7 1.2 2.7 2.7S5 16.2 3.5 16.2H2V20a2 2 0 0 0 2 2h3.8v-1.5c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z"/>' +
+  "</svg>";
+
 const PWA_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
   '<path d="M16 20h4v-4h-4m0-2h4v-4h-4m-6-2h4V4h-4m6 4h4V4h-4m-6 10h4v-4h-4m-6 4h4v-4H4m0 10h4v-4H4m6 4h4v-4h-4M4 8h4V4H4v4Z"/>' +
@@ -197,15 +202,15 @@ function setupMediaPlayback(container) {
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   for (const mediaEl of mediaNodes) {
-    const card = mediaEl.closest(".project-card");
+    const hoverTarget = mediaEl.closest(".project-card, .integration-tile") || mediaEl;
 
     mediaEl.addEventListener("click", () => {
       openLightbox(mediaEl.dataset.title, mediaEl.dataset.gif);
     });
 
-    if (canHover && !reducedMotion && card) {
-      card.addEventListener("mouseenter", () => setMediaPlaying(mediaEl, true));
-      card.addEventListener("mouseleave", () => setMediaPlaying(mediaEl, false));
+    if (canHover && !reducedMotion) {
+      hoverTarget.addEventListener("mouseenter", () => setMediaPlaying(mediaEl, true));
+      hoverTarget.addEventListener("mouseleave", () => setMediaPlaying(mediaEl, false));
     }
   }
 
@@ -266,6 +271,21 @@ function renderRecentStrip(items) {
   `;
 }
 
+function renderActionBar(item, owner, hacsCategory) {
+  return `
+    <div class="card-actions">
+      <a class="hacs-badge-link" href="${esc(hacsUrl(owner, item.slug, hacsCategory))}" target="_blank" rel="noopener noreferrer" title="Open repository in HACS">
+        <img src="${HACS_BADGE_SRC}" alt="Open repository in HACS" loading="lazy">
+      </a>
+      ${
+        item.demoUrl
+          ? `<a class="btn-filled btn-demo" href="${esc(item.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Live demo" title="Live demo">${PLAY_ICON}</a>`
+          : ""
+      }
+    </div>
+  `;
+}
+
 function renderHaCardTile(item, owner) {
   const mediaHtml = item.poster
     ? `
@@ -298,17 +318,49 @@ function renderHaCardTile(item, owner) {
           }
         </div>
         ${item.description ? `<p class="card-desc">${esc(item.description)}</p>` : ""}
-        <div class="card-actions">
-          ${
-            item.demoUrl
-              ? `<a class="btn-filled btn-demo" href="${esc(item.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Live demo" title="Live demo">${PLAY_ICON}</a>`
-              : ""
-          }
-          <a class="hacs-badge-link" href="${esc(hacsUrl(owner, item.slug, "plugin"))}" target="_blank" rel="noopener noreferrer" title="Open repository in HACS">
-            <img src="${HACS_BADGE_SRC}" alt="Open repository in HACS" loading="lazy">
-          </a>
-        </div>
+        ${renderActionBar(item, owner, "plugin")}
       </div>
+    </article>
+  `;
+}
+
+function renderHaIntegrationTile(item, owner) {
+  const iconHtml = item.iconUrl
+    ? `<img src="${esc(item.iconUrl)}" alt="" loading="lazy">`
+    : LOVELACE_ICON;
+
+  const thumbHtml = item.poster
+    ? `
+      <div class="card-media integration-thumb" data-poster="${esc(item.poster)}" data-gif="${esc(item.gifUrl || "")}" data-title="${esc(item.name)}" title="Expand preview">
+        <img src="${esc(item.poster)}" alt="${esc(item.name)}" loading="lazy">
+        ${item.gifUrl ? '<span class="media-spinner" aria-hidden="true"></span>' : ""}
+        ${item.gifUrl ? '<span class="media-badge">GIF</span>' : ""}
+      </div>
+    `
+    : "";
+
+  return `
+    <article class="integration-tile">
+      <div class="integration-top">
+        <a class="integration-app-icon ${item.iconUrl ? "" : "is-fallback"}" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.name)}">
+          ${iconHtml}
+        </a>
+        <div class="integration-info">
+          <div class="integration-head">
+            <a class="integration-title-link" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(item.name)}">
+              <h3 class="card-title">${esc(item.name)}</h3>
+            </a>
+            ${
+              item.version
+                ? `<a class="version-pill" href="${esc(releaseUrl(item.repoUrl, item.version))}" target="_blank" rel="noopener noreferrer" title="Release notes">${esc(item.version)}</a>`
+                : ""
+            }
+          </div>
+          ${item.description ? `<p class="card-desc">${esc(item.description)}</p>` : ""}
+        </div>
+        ${thumbHtml}
+      </div>
+      ${renderActionBar(item, owner, "integration")}
     </article>
   `;
 }
@@ -353,6 +405,8 @@ async function init() {
 
     if (tabId === "ha") {
       const cards = tabItems.filter((i) => i.section === "card");
+      const integrations = tabItems.filter((i) => i.section === "integration");
+
       if (cards.length) {
         html += `
           <section class="section-block" aria-label="Lovelace Cards">
@@ -363,6 +417,21 @@ async function init() {
             </h2>
             <div class="cards-grid">
               ${cards.map((item) => renderHaCardTile(item, owner)).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      if (integrations.length) {
+        html += `
+          <section class="section-block" aria-label="Custom Integrations">
+            <h2 class="section-header">
+              <span class="section-header-icon">${PUZZLE_ICON}</span>
+              <span>Integrations</span>
+              <span class="section-count">${integrations.length}</span>
+            </h2>
+            <div class="integrations-grid">
+              ${integrations.map((item) => renderHaIntegrationTile(item, owner)).join("")}
             </div>
           </section>
         `;
