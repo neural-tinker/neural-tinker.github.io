@@ -1,5 +1,8 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { promisify } from "node:util";
 
+const execFileAsync = promisify(execFile);
 const OWNER = process.env.GITHUB_REPOSITORY_OWNER;
 const TOKEN = process.env.GITHUB_TOKEN;
 
@@ -20,6 +23,48 @@ async function urlExists(url) {
   return res.ok;
 }
 
+async function extractPoster(slug, gifUrl) {
+  const res = await fetch(gifUrl);
+  if (!res.ok) return null;
+
+  const tmpGif = `/tmp/${slug}.gif`;
+  const posterPath = `media/${slug}.webp`;
+
+  const buf = Buffer.from(await res.arrayBuffer());
+  await writeFile(tmpGif, buf);
+
+  // Extract frame 1 -> static WebP thumbnail
+  await execFileAsync("ffmpeg", [
+    "-y",
+    "-i", tmpGif,
+    "-vframes", "1",
+    "-vf", "scale='min(960,iw)':-1:flags=lanczos",
+    "-q:v", "82",
+    posterPath,
+  ]);
+
+  const posterStat = await stat(posterPath);
+  await rm(tmpGif, { force: true });
+
+  const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
+  console.log(`  ${slug}: ${kb(buf.length)} GIF -> ${kb(posterStat.size)} WebP poster`);
+
+  return posterPath;
+}
+
+async function findIntegrationIcon(repoName, branch) {
+  const entries = await getJson(
+    `https://api.github.com/repos/${OWNER}/${repoName}/contents/custom_components`
+  );
+  if (!Array.isArray(entries)) return null;
+
+  const domainDir = entries.find((e) => e.type === "dir");
+  if (!domainDir) return null;
+
+  const candidate = `https://raw.githubusercontent.com/${OWNER}/${repoName}/${branch}/custom_components/${domainDir.name}/brand/icon@2x.png`;
+  return (await urlExists(candidate)) ? candidate : null;
+}
+
 function classify(topics = []) {
   const set = new Set(topics.map((t) => t.toLowerCase()));
   if (set.has("custom-integration")) return { tab: "ha", section: "integration" };
@@ -37,6 +82,9 @@ if (!Array.isArray(repos)) {
   throw new Error("Failed to fetch repository list from GitHub API.");
 }
 
+await rm("media", { recursive: true, force: true });
+await mkdir("media", { recursive: true });
+
 const items = [];
 
 for (const repo of repos) {
@@ -49,13 +97,14 @@ for (const repo of repos) {
   const branch = repo.default_branch || "main";
   const rawBase = `https://raw.githubusercontent.com/${OWNER}/${repo.name}/${branch}`;
 
-  const [release, hacs] = await Promise.all([
+  const [release, hacs, iconUrl] = await Promise.all([
     getJson(`https://api.github.com/repos/${OWNER}/${repo.name}/releases/latest`),
     getJson(`${rawBase}/hacs.json`),
+    category.section === "integration" ? findIntegrationIcon(repo.name, branch) : null,
   ]);
 
   const gifUrl = `${rawBase}/dist/${repo.name}-story.gif`;
-  const hasGif = await urlExists(gifUrl);
+  const poster = await extractPoster(repo.name, gifUrl);
 
   items.push({
     slug: repo.name,
@@ -67,7 +116,9 @@ for (const repo of repos) {
     updatedAt: release?.published_at || repo.pushed_at,
     repoUrl: repo.html_url,
     demoUrl: repo.homepage || null,
-    gifUrl: hasGif ? gifUrl : null,
+    gifUrl: poster ? gifUrl : null,
+    poster,
+    iconUrl,
     stars: repo.stargazers_count,
   });
 }
