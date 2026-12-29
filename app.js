@@ -33,7 +33,7 @@ const HISTORY_ICON =
   "</svg>";
 
 const PLAY_ICON =
-  '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">' +
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
   '<path d="M8 5.14v14l11-7-11-7Z"/>' +
   "</svg>";
 
@@ -301,7 +301,7 @@ function renderHaCardTile(item, owner) {
         <div class="card-actions">
           ${
             item.demoUrl
-              ? `<a class="btn-filled" href="${esc(item.demoUrl)}" target="_blank" rel="noopener noreferrer">${PLAY_ICON}<span>Demo</span></a>`
+              ? `<a class="btn-filled btn-demo" href="${esc(item.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Live demo" title="Live demo">${PLAY_ICON}</a>`
               : ""
           }
           <a class="hacs-badge-link" href="${esc(hacsUrl(owner, item.slug, "plugin"))}" target="_blank" rel="noopener noreferrer" title="Open repository in HACS">
