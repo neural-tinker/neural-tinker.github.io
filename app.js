@@ -231,3 +231,210 @@ function setupMediaPlayback(container) {
         const rect = el.getBoundingClientRect();
         const dist = Math.abs(rect.top + rect.height / 2 - midY);
         if (dist < bestDist) {
+          bestDist = dist;
+          best = el;
+        }
+      }
+      for (const el of mediaNodes) {
+        setMediaPlaying(el, el === best);
+      }
+    };
+
+    activeObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        updateCentered();
+      },
+      { rootMargin: "-25% 0px -25% 0px", threshold: 0.25 }
+    );
+
+    mediaNodes.forEach((el) => activeObserver.observe(el));
+  }
+}
+
+function sectionBadgeIcon(section) {
+  if (section === "integration") return PUZZLE_ICON;
+  if (section === "card") return LOVELACE_ICON;
+  return "";
+}
+
+function renderRecentStrip(items) {
+  const recent = items.slice(0, 3);
+  if (!recent.length) return "";
+
+  return `
+    <div class="recent-strip" aria-label="Recently updated">
+      <span class="recent-lead" title="Recently updated">${CLOCK_ICON}</span>
+      ${recent
+        .map((item) => {
+          const icon = sectionBadgeIcon(item.section);
+          const meta = [item.version, formatShortDate(item.updatedAt)].filter(Boolean).join(" · ");
+          return `
+            <a class="recent-chip" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer">
+              ${icon ? `<span class="recent-chip-icon">${icon}</span>` : ""}
+              <span class="recent-chip-name">${esc(item.name)}</span>
+              ${meta ? `<span class="recent-chip-meta">${esc(meta)}</span>` : ""}
+            </a>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function renderActionBar(item, owner, hacsCategory) {
+  return `
+    <div class="card-actions">
+      <a class="hacs-badge-link" href="${esc(hacsUrl(owner, item.slug, hacsCategory))}" target="_blank" rel="noopener noreferrer" title="Open repository in HACS">
+        <img src="${HACS_BADGE_SRC}" alt="Open repository in HACS" loading="lazy">
+      </a>
+      ${
+        item.demoUrl
+          ? `<a class="btn-filled btn-demo" href="${esc(item.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Live demo" title="Live demo">${PLAY_ICON}</a>`
+          : ""
+      }
+    </div>
+  `;
+}
+
+function renderProjectCard(item, owner) {
+  const isIntegration = item.section === "integration";
+  const hacsCategory = isIntegration ? "integration" : "plugin";
+  const hasBrandImg = isIntegration && Boolean(item.iconUrl);
+
+  const appIconHtml = hasBrandImg
+    ? `<span class="card-app-icon has-img"><img src="${esc(item.iconUrl)}" alt="" loading="lazy"></span>`
+    : `<span class="card-app-icon">${LOVELACE_ICON}</span>`;
+
+  const fallbackMediaHtml = hasBrandImg
+    ? `<div class="card-media-fallback has-brand-img"><img class="card-media-fallback-img" src="${esc(item.iconUrl)}" alt="${esc(item.name)}" loading="lazy"></div>`
+    : `<div class="card-media-fallback">${LOVELACE_ICON}</div>`;
+
+  const mediaHtml = item.poster
+    ? `
+      <div class="card-media" data-poster="${esc(item.poster)}" data-gif="${esc(item.gifUrl || "")}" data-title="${esc(item.name)}">
+        <img src="${esc(item.poster)}" alt="${esc(item.name)}" loading="lazy">
+        ${item.gifUrl ? '<span class="media-spinner" aria-hidden="true"></span>' : ""}
+        ${item.gifUrl ? '<span class="media-badge">GIF</span>' : ""}
+        ${
+          item.gifUrl
+            ? `<button type="button" class="media-expand-btn" aria-label="Expand preview" title="Expand">${EXPAND_ICON}</button>`
+            : ""
+        }
+      </div>
+    `
+    : `<div class="card-media">${fallbackMediaHtml}</div>`;
+
+  return `
+    <article class="project-card">
+      ${mediaHtml}
+      <div class="card-body">
+        <div class="card-head">
+          <a class="card-repo-link" href="${esc(item.repoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(item.name)}">
+            ${appIconHtml}
+            <h3 class="card-title">${esc(item.name)}</h3>
+          </a>
+          ${
+            item.version
+              ? `<a class="version-pill" href="${esc(releaseUrl(item.repoUrl, item.version))}" target="_blank" rel="noopener noreferrer" title="Release notes">${esc(item.version)}</a>`
+              : ""
+          }
+        </div>
+        ${item.description ? `<p class="card-desc">${esc(item.description)}</p>` : ""}
+        ${renderActionBar(item, owner, hacsCategory)}
+      </div>
+    </article>
+  `;
+}
+
+function renderCollapsibleSection(label, icon, items, owner) {
+  if (!items.length) return "";
+  return `
+    <details class="section-block" open>
+      <summary class="section-header">
+        <span class="section-chevron">${CHEVRON_ICON}</span>
+        <span class="section-header-icon">${icon}</span>
+        <span>${esc(label)}</span>
+        <span class="section-count">${items.length}</span>
+      </summary>
+      <div class="cards-grid">
+        ${items.map((item) => renderProjectCard(item, owner)).join("")}
+      </div>
+    </details>
+  `;
+}
+
+async function init() {
+  initTheme();
+
+  const main = document.getElementById("app-main");
+  let catalog;
+
+  try {
+    const res = await fetch("data/catalog.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    catalog = await res.json();
+  } catch (err) {
+    main.innerHTML = `<div class="status-card"><h1>Unable to load catalog</h1><p>${esc(err.message)}</p></div>`;
+    return;
+  }
+
+  const owner = catalog.owner || "Projects";
+  document.title = `@${owner}`;
+  document.getElementById("brand-handle").textContent = `@${owner}`;
+  document.getElementById("github-profile-link").href = `https://github.com/${owner}`;
+  renderSyncFooter(catalog.generatedAt);
+
+  const items = catalog.items || [];
+  const populatedTabs = TAB_CONFIG.filter((t) => items.some((item) => item.tab === t.id));
+
+  const tabsList = document.getElementById("tabs-list");
+  let activeTab = populatedTabs[0]?.id || "ha";
+
+  function renderTabContent(tabId) {
+    activeTab = tabId;
+    document.documentElement.dataset.tab = tabId;
+
+    tabsList.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.setAttribute("aria-selected", String(btn.dataset.tabId === tabId));
+    });
+
+    const tabItems = items.filter((item) => item.tab === tabId);
+    let html = renderRecentStrip(items);
+
+    if (tabId === "ha") {
+      const cards = tabItems.filter((i) => i.section === "card");
+      const integrations = tabItems.filter((i) => i.section === "integration");
+      html += renderCollapsibleSection("Cards", LOVELACE_ICON, cards, owner);
+      html += renderCollapsibleSection("Integrations", PUZZLE_ICON, integrations, owner);
+    }
+
+    main.innerHTML = html;
+    setupMediaPlayback(main);
+  }
+
+  tabsList.innerHTML = populatedTabs
+    .map((tab) => {
+      const count = items.filter((i) => i.tab === tab.id).length;
+      return `
+        <button class="tab-btn" role="tab" type="button" data-tab-id="${tab.id}" aria-selected="false">
+          <span class="tab-icon">${tab.icon}</span>
+          <span>${tab.label}</span>
+          <span class="tab-count">${count}</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  tabsList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab-btn");
+    if (btn) renderTabContent(btn.dataset.tabId);
+  });
+
+  renderTabContent(activeTab);
+}
+
+init();
