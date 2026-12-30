@@ -1,0 +1,24 @@
+{
+  "name": "Neural Tinker · Web Apps & PWAs",
+  "short_name": "NT · PWAs",
+  "description": "Open-source installable Progressive Web Apps (PWAs) and standalone browser tools by @neural-tinker.",
+  "start_url": "/pwa/",
+  "scope": "/pwa/",
+  "display": "standalone",
+  "background_color": "#0e1318",
+  "theme_color": "#0b6b58",
+  "icons": [
+    {
+      "src": "https://avatars.githubusercontent.com/u/194886944?v=4&size=192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://avatars.githubusercontent.com/u/194886944?v=4&size=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

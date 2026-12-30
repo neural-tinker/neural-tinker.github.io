@@ -265,17 +265,20 @@ function deriveTags(repo, category) {
   if (/webgl|isometric|floorplan|room|3d|2\.5d|spatial|screensaver/.test(hay)) tags.push("3D & Spatial");
 
   if (!tags.length) {
-    tags.push(category.section === "integration" ? "Integration" : "Dashboard");
+    if (category.section === "integration") tags.push("Integration");
+    else if (category.section === "pwa") tags.push("Web App");
+    else tags.push("Dashboard");
   }
   return tags.slice(0, 2);
 }
+
+const RESERVED_SLUGS = new Set(["ha", "pwa", "data", "media", "scripts"]);
 
 function classify(topics = []) {
   const set = new Set(topics.map((t) => t.toLowerCase()));
   if (set.has("custom-integration")) return { tab: "ha", section: "integration" };
   if (set.has("lovelace-card")) return { tab: "ha", section: "card" };
-  if (set.has("pwa")) return { tab: "pwa", section: "pwa" };
-  if (set.has("game")) return { tab: "game", section: "game" };
+  if (set.has("pwa") || set.has("webapp") || set.has("web-app")) return { tab: "pwa", section: "pwa" };
   return null;
 }
 
@@ -295,6 +298,7 @@ const items = [];
 for (const repo of repos) {
   if (repo.fork || repo.archived || repo.private) continue;
   if (repo.name.toLowerCase() === `${OWNER.toLowerCase()}.github.io`) continue;
+  if (RESERVED_SLUGS.has(repo.name.toLowerCase())) continue;
 
   const category = classify(repo.topics);
   if (!category) continue;

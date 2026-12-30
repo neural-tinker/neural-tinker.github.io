@@ -1,9 +1,9 @@
 {
   "name": "Neural Tinker · Open-Source App Store",
   "short_name": "Neural Tinker",
-  "description": "Open-source Home Assistant integrations, dashboard suites, live sandboxes, PWAs, and tools.",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Explore open-source Home Assistant integrations, Lovelace dashboard cards, interactive browser sandboxes, and PWAs by @neural-tinker.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0e1318",
   "theme_color": "#006494",
