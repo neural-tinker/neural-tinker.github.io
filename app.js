@@ -776,8 +776,8 @@ function renderSheetContent(item, owner) {
         <span class="metric-lbl">Version</span>
       </div>
       <div class="metric-cell">
-        <span class="metric-val">${esc(item.demoUrl ? "Live Web" : "HACS")}</span>
-        <span class="metric-lbl">${esc(item.demoUrl ? "Sandbox" : "Install")}</span>
+        <span class="metric-val">${item.demoUrl ? "Yes" : "No"}</span>
+        <span class="metric-lbl">Live Demo</span>
       </div>
       <div class="metric-cell">
         <span class="metric-val">${esc(formatShortDate(item.updatedAt) || "Active")}</span>
@@ -904,9 +904,13 @@ function renderSpotlightSection(items) {
                         ${renderAppIcon(item, "size-lg")}
                         <div class="spotlight-title-group">
                           <h3 class="spotlight-title">${esc(item.name)}</h3>
-                          <div class="spotlight-meta">${esc(
-                            [sectionLabel(item.section), ...(item.tags || []).slice(0, 1)].join(" · ")
-                          )}</div>
+                          <div class="spotlight-meta">
+                            <span class="spotlight-category">${esc(sectionLabel(item.section))}</span>${
+                              (item.tags || []).length
+                                ? `<span class="spotlight-meta-tag"> · ${esc(item.tags[0])}</span>`
+                                : ""
+                            }
+                          </div>
                         </div>
                       </div>
                       <p class="spotlight-desc" style="margin-top:0.75rem">${esc(item.description)}</p>
@@ -990,8 +994,18 @@ function renderUpdatesShelf(items) {
 function renderProjectCard(item, owner, idx = 0) {
   const hue = appHue(item);
   const isHa = item.tab === "ha";
-  const subParts = [sectionLabel(item.section)];
-  if (item.version) subParts.push(item.version);
+  const metaPieces = [];
+  if (item.version) {
+    metaPieces.push(`<span class="meta-piece">${esc(item.version)}</span>`);
+  }
+  if (item.stars > 0) {
+    metaPieces.push(
+      `<span class="meta-piece"><span class="star-inline">${ICONS.star}${item.stars}</span></span>`
+    );
+  }
+  if (item.demoUrl) {
+    metaPieces.push(`<span class="meta-piece meta-live-label">Live Sandbox</span>`);
+  }
 
   const mobileCtaHtml = item.demoUrl
     ? `<a class="btn btn-compact btn-tonal card-mobile-cta" href="${esc(
@@ -1018,20 +1032,12 @@ function renderProjectCard(item, owner, idx = 0) {
             <div class="card-title-line">
               <h3 class="card-title">${esc(item.name)}</h3>
             </div>
-            <div class="card-submeta">
-              <span class="meta-piece">${esc(sectionLabel(item.section))}</span>
-              ${item.version ? `<span class="meta-piece">${esc(item.version)}</span>` : ""}
-              ${
-                item.stars > 0
-                  ? `<span class="meta-piece"><span class="star-inline">${ICONS.star}${item.stars}</span></span>`
-                  : ""
-              }
-              ${
-                item.demoUrl
-                  ? `<span class="meta-piece meta-live-label">Live Sandbox</span>`
-                  : ""
-              }
-            </div>
+            <div class="card-category">${esc(sectionLabel(item.section))}</div>
+            ${
+              metaPieces.length
+                ? `<div class="card-submeta">${metaPieces.join("")}</div>`
+                : ""
+            }
             ${item.description ? `<p class="card-desc">${esc(item.description)}</p>` : ""}
           </div>
           ${mobileCtaHtml}
@@ -1121,9 +1127,8 @@ async function init() {
   document.getElementById("github-profile-btn").href = `https://github.com/${owner}`;
 
   // Footer summary
-  const demoCount = allItems.filter((i) => i.demoUrl).length;
   document.getElementById("footer-stats").textContent =
-    `${allItems.length} Open-Source Projects · ${demoCount} Live Browser Sandboxes`;
+    `${allItems.length} Open-Source ${allItems.length === 1 ? "Project" : "Projects"}`;
 
   if (catalog.generatedAt) {
     const dateStr = formatFullDate(catalog.generatedAt);
