@@ -2,23 +2,54 @@
    Neural Tinker · Material 3 Expressive App Store Client (app.js)
    ========================================================================== */
 
+if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+  import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+}
+
+const STORE_ROOT = new URL("./", import.meta.url);
+
+function resolveAssetUrl(path) {
+  if (!path) return "";
+  if (/^(https?:|data:|blob:|\/)/i.test(path)) return path;
+  return new URL(path, STORE_ROOT).pathname;
+}
+
+function storeIconSvg(storeId, size = 14) {
+  if (storeId === "ha") {
+    return (
+      `<svg class="store-svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5Z"/>' +
+      '<path d="M12 21v-9.5M12 17.5l-3.2-3.5M12 16l3.2-3.2"/>' +
+      '<circle cx="12" cy="9.5" r="1.5" fill="currentColor" stroke="none"/>' +
+      '<circle cx="8" cy="13" r="1.5" fill="currentColor" stroke="none"/>' +
+      '<circle cx="16" cy="12" r="1.5" fill="currentColor" stroke="none"/>' +
+      "</svg>"
+    );
+  }
+  if (storeId === "pwa") {
+    return (
+      `<svg class="store-svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/>' +
+      '<path d="M4 6v9a2 2 0 0 0 2 2h6"/>' +
+      '<path d="M2 17h10"/>' +
+      '<rect x="15" y="10" width="6" height="10" rx="1.6"/>' +
+      "</svg>"
+    );
+  }
+  return (
+    `<svg class="store-svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+    '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/>' +
+    '<rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/>' +
+    '<rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>' +
+    '<rect x="14" y="4" width="6" height="6" rx="1.4" transform="rotate(45 17 7)"/>' +
+    "</svg>"
+  );
+}
+
 const ICONS = {
-  ha:
-    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5Z"/>' +
-    '<path d="M12 21V11M12 17.5 8.8 13.8M12 16l3.2-3.2"/>' +
-    '<circle cx="12" cy="9.5" r="1.4" fill="currentColor" stroke="none"/>' +
-    '<circle cx="8" cy="13" r="1.4" fill="currentColor" stroke="none"/>' +
-    '<circle cx="16" cy="12" r="1.4" fill="currentColor" stroke="none"/>' +
-    "</svg>",
-  pwa:
-    '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
-    '<path d="M16 20h4v-4h-4m0-2h4v-4h-4m-6-2h4V4h-4m6 4h4V4h-4m-6 10h4v-4h-4m-6 4h4v-4H4m0 10h4v-4H4m6 4h4v-4h-4M4 8h4V4H4v4Z"/>' +
-    "</svg>",
-  game:
-    '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' +
-    '<path d="M7 6h10a6 6 0 0 1 6 6 6 6 0 0 1-6 6c-1.78 0-3.37-.77-4.47-2h-1.06c-1.1 1.23-2.69 2-4.47 2a6 6 0 0 1-6-6 6 6 0 0 1 6-6m-1 3v2H4v2h2v2h2v-2h2v-2H8V9H6m10.5 3a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5m2-3a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5A1.5 1.5 0 0 0 18.5 9Z"/>' +
-    "</svg>",
+  all: storeIconSvg("all", 18),
+  ha: storeIconSvg("ha", 18),
+  pwa: storeIconSvg("pwa", 18),
   lovelace:
     '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">' +
     '<path d="M3 3h8v10H3V3zm10 0h8v6h-8V3zM3 15h8v6H3v-6zm10-4h8v10h-8V11z"/>' +
@@ -72,6 +103,10 @@ const ICONS = {
     '<svg class="chip-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M20 6 9 17l-5-5"/>' +
     "</svg>",
+  menuCheck:
+    '<svg class="store-item-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M20 6 9 17l-5-5"/>' +
+    "</svg>",
   sort:
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M3 6h18M7 12h10M10 18h4"/>' +
@@ -117,11 +152,59 @@ const ICONS = {
   moon: '<path d="M12.3 2a10 10 0 1 0 9.7 12.2 1 1 0 0 0-1.3-1.15A7.5 7.5 0 0 1 10.95 3.3 1 1 0 0 0 12.3 2z"/>',
 };
 
-const TAB_CONFIG = [
-  { id: "ha", label: "Home Assistant", shortLabel: "Home Asst", icon: ICONS.ha },
-  { id: "pwa", label: "Apps & PWAs", shortLabel: "Apps", icon: ICONS.pwa },
-  { id: "game", label: "Games", shortLabel: "Games", icon: ICONS.game },
+const STORE_CONFIG = [
+  {
+    id: "all",
+    shortLabel: "All",
+    label: "All Stores",
+    subtitle: "Integrations, cards & PWAs",
+    href: "/",
+    manifestHref: "/manifest.webmanifest",
+    dataTab: "all",
+    pageTitle: "Open-Source App Store",
+    h1: "Open-Source App Store",
+    searchPlaceholder: "Search all apps, cards & integrations…",
+    searchAriaLabel: "Search all apps, cards, and integrations",
+  },
+  {
+    id: "ha",
+    shortLabel: "HA",
+    label: "Home Assistant",
+    subtitle: "Integrations & Lovelace cards",
+    href: "/ha/",
+    manifestHref: "/ha/manifest.webmanifest",
+    dataTab: "ha",
+    pageTitle: "Home Assistant App Store",
+    h1: "Home Assistant App Store",
+    searchPlaceholder: "Search apps, cards & integrations…",
+    searchAriaLabel: "Search Home Assistant apps, cards, and integrations",
+  },
+  {
+    id: "pwa",
+    shortLabel: "PWA",
+    label: "Web Apps & PWAs",
+    subtitle: "Installable web apps & tools",
+    href: "/pwa/",
+    manifestHref: "/pwa/manifest.webmanifest",
+    dataTab: "pwa",
+    pageTitle: "Web Apps & PWAs",
+    h1: "Web Apps & PWAs Store",
+    searchPlaceholder: "Search web apps & PWAs…",
+    searchAriaLabel: "Search web apps and PWAs",
+  },
 ];
+
+function detectActiveStore() {
+  const host = window.location.hostname.toLowerCase();
+  if (host.startsWith("ha.")) return "ha";
+  if (host.startsWith("pwa.") || host.startsWith("apps.")) return "pwa";
+
+  const seg = window.location.pathname.split("/").filter(Boolean)[0]?.toLowerCase();
+  if (seg === "ha") return "ha";
+  if (seg === "pwa" || seg === "apps") return "pwa";
+
+  return "all";
+}
 
 // Curated Material You tonal hues when poster frame is dark navy
 const SLUG_HUE_OVERRIDES = {
@@ -179,7 +262,6 @@ function sectionLabel(section) {
   if (section === "integration") return "Integration";
   if (section === "card") return "Dashboard Card";
   if (section === "pwa") return "Web App";
-  if (section === "game") return "Game";
   return "Project";
 }
 
@@ -200,14 +282,14 @@ function bespokeFallbackSvg(item) {
   if (/piano|noise|audio|sound/.test(hay)) return ICONS.waveform;
   if (item.section === "integration") return ICONS.puzzle;
   if (item.tab === "pwa") return ICONS.pwa;
-  if (item.tab === "game") return ICONS.game;
   return ICONS.lovelace;
 }
 
 function renderAppIcon(item, sizeClass = "") {
-  const cls = ["app-icon", sizeClass, item.iconUrl ? "has-img" : ""].filter(Boolean).join(" ");
-  if (item.iconUrl) {
-    return `<span class="${cls}" data-app-icon="${esc(item.slug)}"><img src="${esc(item.iconUrl)}" alt="" loading="lazy"></span>`;
+  const iconSrc = resolveAssetUrl(item.iconUrl);
+  const cls = ["app-icon", sizeClass, iconSrc ? "has-img" : ""].filter(Boolean).join(" ");
+  if (iconSrc) {
+    return `<span class="${cls}" data-app-icon="${esc(item.slug)}"><img src="${esc(iconSrc)}" alt="" loading="lazy"></span>`;
   }
   return `<span class="${cls}" data-app-icon="${esc(item.slug)}">${bespokeFallbackSvg(item)}</span>`;
 }
@@ -627,22 +709,24 @@ function renderSheetContent(item, owner) {
   const uniqueTags = [...new Set(allTags)].slice(0, 4);
 
   const gallerySlides = [];
-  if (item.video || item.poster) {
-    const mediaTag = item.video
-      ? `<video class="sheet-gallery-media" src="${esc(item.video)}" poster="${esc(
-          item.poster || ""
-        )}" data-fallback-poster="${esc(item.poster || "")}" muted loop playsinline autoplay></video>
+  const posterSrc = resolveAssetUrl(item.poster);
+  const videoSrc = resolveAssetUrl(item.video);
+  if (videoSrc || posterSrc) {
+    const mediaTag = videoSrc
+      ? `<video class="sheet-gallery-media" src="${esc(videoSrc)}" poster="${esc(
+          posterSrc
+        )}" data-fallback-poster="${esc(posterSrc)}" muted loop playsinline autoplay></video>
          <button type="button" class="sheet-video-toggle" data-toggle-sheet-video aria-label="Pause preview">${ICONS.pause}<span>Pause</span></button>`
-      : `<img class="sheet-gallery-media" src="${esc(item.poster)}" alt="${esc(item.name)} preview">`;
+      : `<img class="sheet-gallery-media" src="${esc(posterSrc)}" alt="${esc(item.name)} preview">`;
     gallerySlides.push({
       html: mediaTag,
-      caption: item.video ? "Interactive Story Preview" : "App Preview",
+      caption: videoSrc ? "Interactive Story Preview" : "App Preview",
     });
   }
 
   for (const shot of item.screenshots || []) {
     gallerySlides.push({
-      html: `<img class="sheet-gallery-media" src="${esc(shot.url)}" alt="${esc(
+      html: `<img class="sheet-gallery-media" src="${esc(resolveAssetUrl(shot.url))}" alt="${esc(
         `${item.name} — ${shot.label}`
       )}" loading="lazy">`,
       caption: shot.label,
@@ -815,7 +899,9 @@ function renderSheetContent(item, owner) {
    -------------------------------------------------------------------------- */
 
 function renderMediaPreviewSlot(item, isHero = false, eager = false) {
-  if (!item.poster) {
+  const posterSrc = resolveAssetUrl(item.poster);
+  const videoSrc = resolveAssetUrl(item.video);
+  if (!posterSrc) {
     return `<div class="${isHero ? "spotlight-media" : "card-media"}"><div class="card-media-fallback">${bespokeFallbackSvg(
       item
     )}</div></div>`;
@@ -823,17 +909,17 @@ function renderMediaPreviewSlot(item, isHero = false, eager = false) {
 
   const cls = isHero ? "spotlight-media" : "card-media";
   const loadAttrs = eager ? 'fetchpriority="high"' : 'loading="lazy"';
-  const videoHtml = item.video
-    ? `<video src="${esc(item.video)}" poster="${esc(
-        item.poster
+  const videoHtml = videoSrc
+    ? `<video src="${esc(videoSrc)}" poster="${esc(
+        posterSrc
       )}" muted loop playsinline preload="none"></video>`
-    : `<img src="${esc(item.poster)}" alt="${esc(item.name)}" ${loadAttrs}>`;
+    : `<img src="${esc(posterSrc)}" alt="${esc(item.name)}" ${loadAttrs}>`;
 
   return `
-    <div class="${cls}" ${item.video ? 'data-preview-video="true"' : ""}>
+    <div class="${cls}" ${videoSrc ? 'data-preview-video="true"' : ""}>
       ${videoHtml}
       ${
-        item.video
+        videoSrc
           ? `<span class="media-pill-badge">${ICONS.play}<span>Preview</span></span>`
           : ""
       }
@@ -1098,16 +1184,19 @@ async function init() {
   const searchInput = document.getElementById("app-search");
   const searchClearBtn = document.getElementById("search-clear");
   const searchKbd = document.getElementById("search-kbd");
-  const topTabsNav = document.getElementById("top-tabs-nav");
-  const tabsList = document.getElementById("tabs-list");
-  const bottomNav = document.getElementById("bottom-nav");
+  const switcherNav = document.querySelector(".store-switcher");
+  const switcherBtn = document.getElementById("store-switcher-btn");
+  const switcherMenu = document.getElementById("store-switcher-menu");
+  const switcherBadge = document.getElementById("store-switcher-badge");
+  const brandAvatarLink = document.getElementById("brand-avatar-link");
+  const brandHandle = document.getElementById("brand-handle");
   const dialog = document.getElementById("app-sheet");
   const sheetContent = document.getElementById("app-sheet-content");
   const sheetDragZone = document.getElementById("sheet-drag-zone");
 
   let catalog;
   try {
-    const res = await fetch("data/catalog.json");
+    const res = await fetch(new URL("data/catalog.json", STORE_ROOT));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     catalog = await res.json();
   } catch (err) {
@@ -1121,93 +1210,221 @@ async function init() {
   const allItems = catalog.items || [];
   const itemBySlug = new Map(allItems.map((i) => [i.slug, i]));
 
-  document.title = `@${owner} · Open-Source App Store`;
-  document.getElementById("brand-handle").textContent = `@${owner}`;
-  document.getElementById("brand-link").href = `https://github.com/${owner}`;
-  document.getElementById("github-profile-btn").href = `https://github.com/${owner}`;
-
-  // Footer summary
-  document.getElementById("footer-stats").textContent =
-    `${allItems.length} Open-Source ${allItems.length === 1 ? "Project" : "Projects"}`;
+  if (brandHandle) brandHandle.textContent = `@${owner}`;
+  const ghBtn = document.getElementById("github-profile-btn");
+  if (ghBtn) ghBtn.href = `https://github.com/${owner}`;
 
   if (catalog.generatedAt) {
     const dateStr = formatFullDate(catalog.generatedAt);
     const syncEl = document.getElementById("footer-sync");
-    syncEl.innerHTML = `${ICONS.sync}<span>Synced ${esc(dateStr)}</span>`;
+    if (syncEl) syncEl.innerHTML = `${ICONS.sync}<span>Synced ${esc(dateStr)}</span>`;
   }
 
   // State
-  const populatedTabs = TAB_CONFIG.filter((t) => allItems.some((item) => item.tab === t.id));
-  let activeTab = populatedTabs[0]?.id || "ha";
+  let activeStore = detectActiveStore();
   let activeFilter = "all";
   let searchQuery = "";
   let sortMode = "recent"; // 'recent' | 'az'
   let mobileView = "list"; // 'list' (Google Play rows) | 'cards'
   let lastTriggerEl = null;
 
-  // Multi-tab adaptive navigation (auto-hidden when only 1 category exists)
-  if (populatedTabs.length > 1) {
-    topTabsNav.hidden = false;
-    tabsList.innerHTML = populatedTabs
-      .map((tab) => {
-        const count = allItems.filter((i) => i.tab === tab.id).length;
-        return `
-          <button class="tab-btn" role="tab" type="button" data-tab-id="${tab.id}" aria-selected="false">
-            ${tab.icon}
-            <span>${esc(tab.label)}</span>
-            <span class="tab-count">${count}</span>
-          </button>
-        `;
-      })
-      .join("");
-
-    bottomNav.innerHTML = populatedTabs
-      .map(
-        (tab) => `
-          <button class="bottom-nav-btn" type="button" data-tab-id="${tab.id}" aria-selected="false">
-            <span class="bottom-nav-pill">${tab.icon}</span>
-            <span>${esc(tab.shortLabel)}</span>
-          </button>
-        `
-      )
-      .join("");
-
-    const syncBottomNavVisibility = () => {
-      const isMobile = window.innerWidth < 768;
-      bottomNav.hidden = !isMobile;
-      document.body.classList.toggle("has-bottom-nav", isMobile);
-    };
-    syncBottomNavVisibility();
-    window.addEventListener("resize", syncBottomNavVisibility);
-
-    const onTabClick = (e) => {
-      const btn = e.target.closest("[data-tab-id]");
-      if (!btn) return;
-      activeTab = btn.dataset.tabId;
-      activeFilter = "all";
-      renderStore();
-    };
-    tabsList.addEventListener("click", onTabClick);
-    bottomNav.addEventListener("click", onTabClick);
+  function getStoreMeta(storeId = activeStore) {
+    return STORE_CONFIG.find((s) => s.id === storeId) || STORE_CONFIG[0];
   }
 
-  function buildFilterOptions(tabItems) {
-    const opts = [{ id: "all", label: "All", count: tabItems.length }];
+  function getStoreItems(storeId = activeStore) {
+    if (storeId === "all") return allItems;
+    return allItems.filter((i) => i.tab === storeId);
+  }
 
-    if (activeTab === "ha") {
-      const intCount = tabItems.filter((i) => i.section === "integration").length;
-      const cardCount = tabItems.filter((i) => i.section === "card").length;
+  function formatFooterStats(storeId, count) {
+    if (storeId === "ha") {
+      return `${count} Home Assistant ${count === 1 ? "Project" : "Projects"}`;
+    }
+    if (storeId === "pwa") {
+      return `${count} ${count === 1 ? "Web App" : "Web Apps"}`;
+    }
+    return `${count} Open-Source ${count === 1 ? "Project" : "Projects"}`;
+  }
+
+  function syncStoreMenuCounts() {
+    if (!switcherMenu) return;
+    for (const store of STORE_CONFIG) {
+      const countEl = switcherMenu.querySelector(`[data-store-count="${store.id}"]`);
+      if (countEl) {
+        countEl.textContent = String(getStoreItems(store.id).length);
+      }
+    }
+  }
+
+  function syncStoreChrome() {
+    const meta = getStoreMeta(activeStore);
+    const storeItems = getStoreItems(activeStore);
+
+    document.documentElement.dataset.tab = meta.dataTab;
+    document.documentElement.dataset.store = meta.id;
+    document.title = `@${owner} · ${meta.pageTitle}`;
+
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if (manifestLink) {
+      manifestLink.setAttribute("href", meta.manifestHref);
+    }
+
+    if (switcherBadge) {
+      switcherBadge.innerHTML = `${storeIconSvg(meta.id, 14)}<span id="store-switcher-short">${esc(
+        meta.shortLabel
+      )}</span>`;
+    }
+
+    if (switcherMenu) {
+      switcherMenu.querySelectorAll("[data-store-link]").forEach((link) => {
+        const isCurrent = link.dataset.storeLink === meta.id;
+        if (isCurrent) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+        const metaSlot = link.querySelector(".store-item-meta");
+        if (metaSlot) {
+          const existingCheck = metaSlot.querySelector(".store-item-check, .store-item-check-slot");
+          const replacement = isCurrent
+            ? ICONS.menuCheck
+            : '<span class="store-item-check-slot" aria-hidden="true"></span>';
+          if (existingCheck) {
+            existingCheck.outerHTML = replacement;
+          }
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.placeholder = meta.searchPlaceholder;
+      searchInput.setAttribute("aria-label", meta.searchAriaLabel);
+    }
+
+    const footerStats = document.getElementById("footer-stats");
+    if (footerStats) {
+      footerStats.textContent = formatFooterStats(meta.id, storeItems.length);
+    }
+  }
+
+  function positionStoreMenuFallback() {
+    if (!switcherBtn || !switcherMenu) return;
+    const btnRect = switcherBtn.getBoundingClientRect();
+    const menuRect = switcherMenu.getBoundingClientRect();
+    const pad = 12;
+    let top = btnRect.bottom + 6;
+    if (
+      top + menuRect.height > window.innerHeight - pad &&
+      btnRect.top - menuRect.height - 6 >= pad
+    ) {
+      top = btnRect.top - menuRect.height - 6;
+    }
+    let left = btnRect.left;
+    if (left + menuRect.width > window.innerWidth - pad) {
+      left = Math.max(pad, window.innerWidth - menuRect.width - pad);
+    }
+    switcherMenu.style.top = `${Math.max(pad, top)}px`;
+    switcherMenu.style.left = `${Math.max(pad, left)}px`;
+  }
+
+  function switchStoreClientSide(nextStoreId, pushHistory = true) {
+    const nextMeta = getStoreMeta(nextStoreId);
+    if (switcherMenu?.matches(":popover-open")) {
+      try {
+        switcherMenu.hidePopover();
+      } catch {}
+    }
+
+    if (nextMeta.id === activeStore && pushHistory) {
+      return;
+    }
+
+    const applyUpdate = () => {
+      activeStore = nextMeta.id;
+      activeFilter = "all";
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
+      syncSearchChrome();
+      if (pushHistory) {
+        history.pushState({ store: nextMeta.id, app: null }, "", nextMeta.href);
+      }
+      renderStore();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reducedMotion && !dialog.open) {
+      document.startViewTransition(applyUpdate);
+    } else {
+      applyUpdate();
+    }
+  }
+
+  if (switcherBtn && switcherMenu) {
+    syncStoreMenuCounts();
+
+    switcherMenu.addEventListener("toggle", (e) => {
+      const isOpen = e.newState === "open";
+      switcherBtn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen && !window.CSS?.supports?.("position-area", "block-end")) {
+        positionStoreMenuFallback();
+      }
+    });
+
+    switcherNav?.addEventListener("focusout", (e) => {
+      if (
+        e.relatedTarget &&
+        !switcherNav.contains(e.relatedTarget) &&
+        switcherMenu.matches(":popover-open")
+      ) {
+        try {
+          switcherMenu.hidePopover();
+        } catch {}
+      }
+    });
+
+    switcherMenu.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-store-link]");
+      if (!link) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      switchStoreClientSide(link.dataset.storeLink, true);
+    });
+  }
+
+  const onBrandHomeClick = (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const host = window.location.hostname.toLowerCase();
+    if (host.startsWith("ha.") || host.startsWith("pwa.") || host.startsWith("apps.")) return;
+    e.preventDefault();
+    switchStoreClientSide("all", true);
+  };
+  brandAvatarLink?.addEventListener("click", onBrandHomeClick);
+  brandHandle?.addEventListener("click", onBrandHomeClick);
+
+  function buildFilterOptions(storeItems) {
+    const opts = [{ id: "all", label: "All", count: storeItems.length }];
+
+    if (activeStore === "ha" || activeStore === "all") {
+      const intCount = storeItems.filter((i) => i.section === "integration").length;
+      const cardCount = storeItems.filter((i) => i.section === "card").length;
       if (intCount) opts.push({ id: "section:integration", label: "Integrations", count: intCount });
       if (cardCount) opts.push({ id: "section:card", label: "Dashboard Cards", count: cardCount });
     }
 
-    const liveCount = tabItems.filter((i) => Boolean(i.demoUrl)).length;
-    if (liveCount && liveCount < tabItems.length) {
+    if (activeStore === "all") {
+      const pwaCount = storeItems.filter((i) => i.section === "pwa").length;
+      if (pwaCount) opts.push({ id: "section:pwa", label: "Web Apps", count: pwaCount });
+    }
+
+    const liveCount = storeItems.filter((i) => Boolean(i.demoUrl)).length;
+    if (liveCount && liveCount < storeItems.length) {
       opts.push({ id: "demo", label: "Live Sandbox", count: liveCount });
     }
 
     const tagCounts = new Map();
-    for (const item of tabItems) {
+    for (const item of storeItems) {
       for (const tag of item.tags || []) {
         tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
       }
@@ -1247,8 +1464,8 @@ async function init() {
     return true;
   }
 
-  function renderFilterToolbar(tabItems) {
-    const chips = buildFilterOptions(tabItems);
+  function renderFilterToolbar(storeItems) {
+    const chips = buildFilterOptions(storeItems);
     const sortLabel = sortMode === "recent" ? "Recent" : "A–Z";
     const viewIcon = mobileView === "list" ? ICONS.grid : ICONS.list;
     const viewLabel = mobileView === "list" ? "Cards" : "List";
@@ -1302,21 +1519,26 @@ async function init() {
   }
 
   function renderStore() {
-    document.documentElement.dataset.tab = activeTab;
+    syncStoreChrome();
     document.body.dataset.mobileView = mobileView;
 
-    document.querySelectorAll("[data-tab-id]").forEach((btn) => {
-      btn.setAttribute("aria-selected", String(btn.dataset.tabId === activeTab));
-    });
-
-    const tabItems = allItems.filter((i) => i.tab === activeTab);
-    const filtered = sortItems(tabItems.filter(matchesFilterAndSearch), sortMode);
+    const meta = getStoreMeta(activeStore);
+    const storeItems = getStoreItems(activeStore);
+    const filtered = sortItems(storeItems.filter(matchesFilterAndSearch), sortMode);
     const isUnfilteredHome = activeFilter === "all" && !searchQuery;
 
-    let html = `<h1 class="visually-hidden">@${esc(owner)} Open-Source App Store</h1>`;
-    html += renderFilterToolbar(tabItems);
+    let html = `<h1 class="visually-hidden">@${esc(owner)} ${esc(meta.h1)}</h1>`;
+    html += renderFilterToolbar(storeItems);
 
-    if (!filtered.length) {
+    if (!storeItems.length && !searchQuery) {
+      html += `
+        <div class="empty-state empty-state-soon">
+          <span class="empty-state-icon" aria-hidden="true">${storeIconSvg(activeStore, 28)}</span>
+          <h2>Coming Soon</h2>
+          <p>Installable web apps and standalone browser tools will appear here as they ship.</p>
+        </div>
+      `;
+    } else if (!filtered.length) {
       html += `
         <div class="empty-state">
           <h2>No matching projects</h2>
@@ -1325,10 +1547,10 @@ async function init() {
         </div>
       `;
     } else if (isUnfilteredHome) {
-      html += renderSpotlightSection(tabItems);
-      html += renderUpdatesShelf(tabItems);
+      html += renderSpotlightSection(storeItems);
+      html += renderUpdatesShelf(storeItems);
 
-      if (activeTab === "ha") {
+      if (activeStore === "ha" || activeStore === "all") {
         const integrations = sortItems(
           filtered.filter((i) => i.section === "integration"),
           sortMode
@@ -1339,24 +1561,40 @@ async function init() {
         );
         html += renderCatalogSection(
           "Custom Integrations",
-          `${integrations.length} HACS integrations`,
+          `${integrations.length} HACS ${integrations.length === 1 ? "integration" : "integrations"}`,
           integrations,
           owner
         );
         html += renderCatalogSection(
           "Dashboard Cards & Visualizers",
-          `${cards.length} Lovelace suites`,
+          `${cards.length} Lovelace ${cards.length === 1 ? "suite" : "suites"}`,
           cards,
           owner
         );
+        if (activeStore === "all") {
+          const pwas = sortItems(
+            filtered.filter((i) => i.section === "pwa"),
+            sortMode
+          );
+          html += renderCatalogSection(
+            "Web Apps & PWAs",
+            `${pwas.length} installable ${pwas.length === 1 ? "app" : "apps"}`,
+            pwas,
+            owner
+          );
+        }
       } else {
-        const tabMeta = TAB_CONFIG.find((t) => t.id === activeTab);
-        html += renderCatalogSection(tabMeta?.label || "Catalog", "", filtered, owner);
+        html += renderCatalogSection(
+          meta.label,
+          `${filtered.length} installable ${filtered.length === 1 ? "app" : "apps"}`,
+          filtered,
+          owner
+        );
       }
     } else {
       const heading = searchQuery
         ? `Results for “${searchQuery}”`
-        : buildFilterOptions(tabItems).find((c) => c.id === activeFilter)?.label || "Filtered Apps";
+        : buildFilterOptions(storeItems).find((c) => c.id === activeFilter)?.label || "Filtered Apps";
       html += renderCatalogSection(
         heading,
         `${filtered.length} ${filtered.length === 1 ? "project" : "projects"}`,
@@ -1378,8 +1616,8 @@ async function init() {
     const url = new URL(window.location.href);
     if (slug) url.searchParams.set("app", slug);
     else url.searchParams.delete("app");
-    if (push) history.pushState({ app: slug || null }, "", url);
-    else history.replaceState({ app: slug || null }, "", url);
+    if (push) history.pushState({ store: activeStore, app: slug || null }, "", url);
+    else history.replaceState({ store: activeStore, app: slug || null }, "", url);
   }
 
   function openAppSheet(slug, triggerEl = null, updateHistory = true) {
@@ -1577,8 +1815,12 @@ async function init() {
   sheetDragZone.addEventListener("pointerup", finishDrag);
   sheetDragZone.addEventListener("pointercancel", finishDrag);
 
-  // Browser back/forward sync for ?app=slug
+  // Browser back/forward sync for store route & ?app=slug
   window.addEventListener("popstate", () => {
+    const nextStore = detectActiveStore();
+    if (nextStore !== activeStore) {
+      switchStoreClientSide(nextStore, false);
+    }
     const slug = new URL(window.location.href).searchParams.get("app");
     if (slug && itemBySlug.has(slug)) {
       openAppSheet(slug, null, false);
