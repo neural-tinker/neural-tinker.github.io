@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T02:16:13.060Z",
+  "generatedAt": "2026-12-29T23:38:10.668Z",
   "owner": "neural-tinker",
   "items": [
     {
@@ -8,14 +8,27 @@
       "description": "Procedural solo classical piano console with pure-NumPy string synthesis, multi-persona cadential hand-offs, Daytime/Nighttime dynamics, and LAN speaker streaming.",
       "tab": "ha",
       "section": "integration",
-      "version": "v1.0.2",
-      "updatedAt": "2026-12-28T19:35:04Z",
+      "tags": [
+        "Audio & Media"
+      ],
+      "topics": [],
+      "version": "v1.0.3",
+      "releaseNotes": [
+        "Full Home Assistant TargetSelection Resolution & Explicit-Target Validation: Upgraded aether_piano.start, aether_piano.random, and aether_piano.stop target extraction to resolve areas, floors, labels, devices, groups, Entity Registry UUIDs, exclusions, and entity_id: all (including currently waking speakers on aether_piano.stop), raising a translated ServiceValidationError (no_target_media_players) before mutating active presets or falling back to saved speakers when an explicit target matches zero media_player entities.",
+        "HACS Default Catalog Availability: Promoted installation documentation to HACS / Home Assistant Marketplace Default Catalog search & one-click My Home Assistant repository flow following hacs/default inclusion."
+      ],
+      "updatedAt": "2026-12-29T03:59:54Z",
+      "createdAt": "2026-12-19T20:21:08Z",
       "repoUrl": "https://github.com/neural-tinker/aether-piano",
       "demoUrl": "https://neural-tinker.github.io/aether-piano/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-piano/main/dist/aether-piano-story.gif",
       "poster": "media/aether-piano.webp",
+      "video": "media/aether-piano.mp4",
+      "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aether-piano/main/custom_components/aether_piano/brand/icon@2x.png",
-      "stars": 0
+      "seedHue": 225,
+      "stars": 0,
+      "license": "MIT"
     },
     {
       "slug": "aether-noise",
@@ -23,14 +36,28 @@
       "description": "Procedural sleep soundscape station with savable presets, 4-trace visualizer, dynamic multi-sound mixer, browser preview, offline 1h MP3 export, and multi-room LIVE WAV fan-out.",
       "tab": "ha",
       "section": "integration",
-      "version": "v1.0.7",
-      "updatedAt": "2026-12-28T19:02:48Z",
+      "tags": [
+        "Audio & Media",
+        "3D & Spatial"
+      ],
+      "topics": [],
+      "version": "v1.0.8",
+      "releaseNotes": [
+        "Side-Effect-Free Target & Subscriber Capacity Preflight (__init__.py, storage.py, watchdog.py): Added validate_targets_and_capacity and _async_require_target_media_players so aether_noise.start and aether_noise.random validate loaded media_player. targets and max_subscribers capacity before applying presets or activating ephemeral random overrides—raising clear HomeAssistantError messages (\"No media_player entities matched the specified target.\" / \"At least one media_player target is required.\") without mutating saved presets or active streams.",
+        "Targeted aether_noise.stop & Cross-Version Target Selector Fields (__init__.py): Ensures aether_noise.stop with an explicit area/device/floor/label target that resolves to zero media_player entities leaves unrelated active speakers playing (while retaining include_known active speakers across state reloads), and merges _FALLBACK_TARGET_FIELDS with cv.TARGET_SERVICE_FIELDS for consistent Home Assistant target selector validation."
+      ],
+      "updatedAt": "2026-12-29T03:41:05Z",
+      "createdAt": "2026-12-14T18:54:05Z",
       "repoUrl": "https://github.com/neural-tinker/aether-noise",
       "demoUrl": "https://neural-tinker.github.io/aether-noise/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-noise/main/dist/aether-noise-story.gif",
       "poster": "media/aether-noise.webp",
+      "video": "media/aether-noise.mp4",
+      "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aether-noise/main/custom_components/aether_noise/brand/icon@2x.png",
-      "stars": 0
+      "seedHue": 194,
+      "stars": 1,
+      "license": "MIT"
     },
     {
       "slug": "paper-trail",
@@ -38,14 +65,27 @@
       "description": "Digital purchase file cabinet for household receipts, manuals, warranties, and after-service lookup.",
       "tab": "ha",
       "section": "integration",
+      "tags": [
+        "Household"
+      ],
+      "topics": [],
       "version": "v1.0.7",
+      "releaseNotes": [
+        "Instant Zero-Flash Cached Purchase Hydration & Cold-Load Skeleton: Added a two-tier per-user client snapshot cache (CABINET_MEMORY_CACHE for instant SPA tab switches + stripped-URL localStorage metadata & area_names cache storing zero signed_url/signed_download_url/authSig tokens) paired with drawer signature diffing (0 DOM rebuilds when the live paper_trail/subscribe push confirms cached data) and an accessible oklab pre-hydration skeleton (aria-busy, inert, role=\"status\", prefers-reduced-motion, forced-colors) on uncached cold loads so the empty-cabinet onboarding view never flashes when purchases exist.",
+        "Single-Header Image Receipt Viewer (MODAL- Compliance): Removed the legacy bottom .modal-footer bar from the image receipt viewer and consolidated zoom, fit, and signed-download (mdi:download) controls into unboxed ghost header icon buttons paired with a header zoom-percentage pill."
+      ],
       "updatedAt": "2026-12-27T00:01:56Z",
+      "createdAt": "2026-12-14T18:29:08Z",
       "repoUrl": "https://github.com/neural-tinker/paper-trail",
       "demoUrl": "https://neural-tinker.github.io/paper-trail/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/paper-trail/main/dist/paper-trail-story.gif",
       "poster": "media/paper-trail.webp",
+      "video": "media/paper-trail.mp4",
+      "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/paper-trail/main/custom_components/paper_trail/brand/icon@2x.png",
-      "stars": 0
+      "seedHue": 226,
+      "stars": 0,
+      "license": "MIT"
     },
     {
       "slug": "rest-less",
@@ -53,14 +93,26 @@
       "description": "UI-managed outbound REST command console with live diagnostics and template variable triggers.",
       "tab": "ha",
       "section": "integration",
+      "tags": [
+        "Telemetry & Tools"
+      ],
+      "topics": [],
       "version": "v1.0.5",
+      "releaseNotes": [
+        "Prevented rendered URLs from being echoed in invalid-URL ValueError and last_error diagnostic messages in command_runner.py (splitting empty URL, invalid/missing scheme, and missing host errors) so path- or query-embedded API keys and webhook tokens never leak into logs or diagnostics."
+      ],
       "updatedAt": "2026-12-18T04:05:22Z",
+      "createdAt": "2026-12-09T18:38:46Z",
       "repoUrl": "https://github.com/neural-tinker/rest-less",
       "demoUrl": "https://neural-tinker.github.io/rest-less/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/rest-less/main/dist/rest-less-story.gif",
       "poster": "media/rest-less.webp",
+      "video": "media/rest-less.mp4",
+      "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/rest-less/main/custom_components/rest_less/brand/icon@2x.png",
-      "stars": 0
+      "seedHue": 202,
+      "stars": 0,
+      "license": "MIT"
     },
     {
       "slug": "home-chronicle",
@@ -68,14 +120,29 @@
       "description": "Household RPG streaks, achievements, On This Day almanac, and Appliance Group Chat.",
       "tab": "ha",
       "section": "integration",
+      "tags": [
+        "Household"
+      ],
+      "topics": [],
       "version": "v1.0.0",
+      "releaseNotes": [
+        "Initial public release of HomeChronicle (home_chronicle), a passive Shadow Observer custom integration and companion Lovelace card (custom:home-chronicle).",
+        "Path A (lite Local Default): Zero external API calls, deterministic avoidance and habit streaks, domain/device_class-bound RPG quests, local Home Narrator Jinja2 voice, and midnight \"On This Day\" yearly almanac snapshots stored in .storage/home_chronicle.",
+        "Path B (full Assist / LLM): Single-flight conversation.process governor with 4-layer budget/cooldown shield, curated & custom narrator personas, schema-quarantined bespoke quests, and multi-appliance Group Chat with opt-in person. privacy tiers.",
+        "Companion Card (custom:home-chronicle): MDI-first navigation, top-of-drawer Admin Lock, native Home Assistant theme tokens, 7-intent Companion App Haptics, automatic Lovelace resource registration, and clean async_remove_entry uninstall."
+      ],
       "updatedAt": "2026-12-17T00:34:07Z",
+      "createdAt": "2026-12-17T00:33:38Z",
       "repoUrl": "https://github.com/neural-tinker/home-chronicle",
       "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/dist/home-chronicle-story.gif",
       "poster": "media/home-chronicle.webp",
+      "video": "media/home-chronicle.mp4",
+      "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/custom_components/home_chronicle/brand/icon@2x.png",
-      "stars": 0
+      "seedHue": 226,
+      "stars": 0,
+      "license": "MIT"
     },
     {
       "slug": "aisle-flow",
@@ -83,14 +150,27 @@
       "description": "Multi-store shared grocery list card with custom aisles, offline staple lookup, household history, and real-time household sync.",
       "tab": "ha",
       "section": "integration",
+      "tags": [
+        "Household"
+      ],
+      "topics": [],
       "version": "v2.0.6",
+      "releaseNotes": [
+        "Single-file Home Assistant Companion App Haptics (window CustomEvent(\"haptic\"), zero audio) across all 7 native tactile intents (light, medium, heavy, selection, warning, success, failure) in both <aisle-flow> and <aisle-flow-history>.",
+        "haptics (Haptic Feedback, default true) toggle in <aisle-flow-editor> and <aisle-flow-history-editor>, persisted in .storage/aisle_flow card_settings, with zero passive buzzes on initial mount, set hass(), or remote household broadcasts."
+      ],
       "updatedAt": "2026-12-15T03:16:06Z",
+      "createdAt": "2026-11-28T01:47:23Z",
       "repoUrl": "https://github.com/neural-tinker/aisle-flow",
       "demoUrl": "https://neural-tinker.github.io/aisle-flow/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/dist/aisle-flow-story.gif",
       "poster": "media/aisle-flow.webp",
+      "video": "media/aisle-flow.mp4",
+      "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/custom_components/aisle_flow/brand/icon@2x.png",
-      "stars": 0
+      "seedHue": 226,
+      "stars": 0,
+      "license": "MIT"
     },
     {
       "slug": "prism-metrics",
@@ -98,14 +178,30 @@
       "description": "7-card zero-helper Home Assistant visual telemetry suite (Bar, Gauge, Sparkline, Radial, Stat, Stack & Bullet) with 2D/3D styling and 3-tier severity coloring.",
       "tab": "ha",
       "section": "card",
+      "tags": [
+        "Telemetry & Tools",
+        "3D & Spatial"
+      ],
+      "topics": [],
       "version": "v1.1.3",
+      "releaseNotes": [
+        "Native Home Assistant Companion App Haptics (haptics: true by default, zero audio) across all 8 suite elements and editors with a \"Haptic Feedback\" toggle in <prism--editor>.",
+        "Searchable hass.states-backed Shadow DOM Entity & MDI Icon combobox fallback alongside native Home Assistant <ha-selector> pickers so editors work seamlessly in both Home Assistant Core and static GitHub Pages sandboxes.",
+        "Upgraded the static GitHub Pages interactive demo (docs/) with all 8 suite cards, domain telemetry sensors, quick-switch presets, and an offline live telemetry simulator.",
+        "Switched HACS installation documentation to Default Catalog mode following hacs/default approval."
+      ],
       "updatedAt": "2026-12-13T21:36:29Z",
+      "createdAt": "2026-12-02T03:27:34Z",
       "repoUrl": "https://github.com/neural-tinker/prism-metrics",
       "demoUrl": "https://neural-tinker.github.io/prism-metrics/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/prism-metrics/main/dist/prism-metrics-story.gif",
       "poster": "media/prism-metrics.webp",
+      "video": "media/prism-metrics.mp4",
+      "screenshots": [],
       "iconUrl": null,
-      "stars": 1
+      "seedHue": 41,
+      "stars": 1,
+      "license": "MIT"
     },
     {
       "slug": "room-snap",
@@ -113,14 +209,50 @@
       "description": "Casual-first 2.5D isometric wireframe floorplan and single-room spatial dashboard.",
       "tab": "ha",
       "section": "card",
+      "tags": [
+        "Telemetry & Tools",
+        "3D & Spatial"
+      ],
+      "topics": [],
       "version": "v1.0.4",
+      "releaseNotes": [
+        "Static GitHub Pages Interactive Sandbox (docs/index.html, docs/sandbox-harness.js, docs/sandbox-config.json, and .github/workflows/pages.yml) simulating 5 interactive Home Assistant entity domains so users can try RoomSnap live in the browser without installing Home Assistant.",
+        "Replaced read-only lovelace/config dashboard scanning in <room-snap-editor> Copy Layout Into This Card with a card-owned frontend/_system_data blueprint index (room_snap_blueprint_index), ensuring 0 lovelace/config or lovelace/config/save calls across the entire bundle.",
+        "Encapsulated temporary config-export <a download> and clipboard-fallback <textarea> nodes strictly inside Shadow DOM (this.shadowRoot) for 100% Home Assistant Well-Behaved Card (WB-CONTAINER) compliance."
+      ],
       "updatedAt": "2026-12-07T23:25:19Z",
+      "createdAt": "2026-11-27T21:47:54Z",
       "repoUrl": "https://github.com/neural-tinker/room-snap",
       "demoUrl": "https://neural-tinker.github.io/room-snap/",
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/room-snap-story.gif",
       "poster": "media/room-snap.webp",
+      "video": "media/room-snap.mp4",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/01-hero-overview.png",
+          "label": "Hero Overview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/02-spatial-build-inspector.png",
+          "label": "Spatial Build Inspector"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/03-single-room-kiosk-guard.png",
+          "label": "Single Room Kiosk Guard"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/04-live-settings-drawer.png",
+          "label": "Live Settings Drawer"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/05-fullscreen-panel-cast.png",
+          "label": "Fullscreen Panel Cast"
+        }
+      ],
       "iconUrl": null,
-      "stars": 0
+      "seedHue": 224,
+      "stars": 0,
+      "license": "MIT"
     },
     {
       "slug": "endless-roadtrip",
@@ -128,14 +260,50 @@
       "description": "Continuous first-person WebGL 2 POV Jeep roadtrip ambient screensaver with zero helpers.",
       "tab": "ha",
       "section": "card",
+      "tags": [
+        "3D & Spatial"
+      ],
+      "topics": [],
       "version": "v1.0.1",
+      "releaseNotes": [
+        "Migrated Live Settings Gear drawer overrides to safe card-owned persistence (localStorage + per-user frontend/set_user_data) with 0 lovelace/config/save dashboard rewrites, while keeping shared card defaults on native Home Assistant config-changed in <endless-roadtrip-editor>.",
+        "Aligned <ha-card> chrome, .settings-drawer, <endless-roadtrip-editor>, and .picker-badge with native Home Assistant theme CSS custom properties across light and dark modes.",
+        "Refined 2022+ Jeep Wrangler JL cockpit geometry with curved upper windshield corner radii, body-colored inner windshield surround, bulky rounded-corner door-mounted JL side mirror on a twin-ribbed off-road arm, and centered KMH/MPH OLED speedometer (removing the fast-ticking digital clock).",
+        "Added uniform random starting locale selection across all 6 biomes in auto mode and compressed 20:00–05:35 deep nights to ~40s via driver look-around/blink vignettes starting around 20:00 in-sim time."
+      ],
       "updatedAt": "2026-11-28T19:58:06Z",
+      "createdAt": "2026-11-28T03:41:30Z",
       "repoUrl": "https://github.com/neural-tinker/endless-roadtrip",
       "demoUrl": null,
       "gifUrl": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/endless-roadtrip-story.gif",
       "poster": "media/endless-roadtrip.webp",
+      "video": "media/endless-roadtrip.mp4",
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/01-hero-overview.png",
+          "label": "Hero Overview"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/02-coastal-golden-hour.png",
+          "label": "Coastal Golden Hour"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/03-city-storm-weather-sync.png",
+          "label": "City Storm Weather Sync"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/04-live-settings-drawer.png",
+          "label": "Live Settings Drawer"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/05-fullscreen-panel-cast.png",
+          "label": "Fullscreen Panel Cast"
+        }
+      ],
       "iconUrl": null,
-      "stars": 0
+      "seedHue": 222,
+      "stars": 0,
+      "license": "MIT"
     }
   ]
 }

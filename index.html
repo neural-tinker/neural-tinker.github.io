@@ -2,43 +2,151 @@
 <html lang="en" data-tab="ha">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f8fc" id="meta-theme-color">
+  <script>
+    try {
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const metaTheme = document.getElementById("meta-theme-color");
+      let saved = localStorage.getItem("color-scheme");
+      if (!saved) {
+        const legacy = localStorage.getItem("theme");
+        if (legacy === "light" || legacy === "dark") {
+          saved = legacy;
+          localStorage.setItem("color-scheme", legacy);
+          localStorage.removeItem("theme");
+        }
+      }
+      if (saved === "light" || saved === "dark") {
+        metaScheme.content = saved;
+      }
+      const isDark = saved
+        ? saved === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.resolvedTheme = isDark ? "dark" : "light";
+      if (metaTheme) metaTheme.content = isDark ? "#0e1318" : "#f5f8fc";
+    } catch {}
+  </script>
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Open-source projects, live demos, and tools.">
-  <title>Projects</title>
+  <meta name="description" content="Explore open-source Home Assistant integrations, Lovelace dashboard cards, interactive browser sandboxes, PWAs, and tools by @neural-tinker.">
+  <meta property="og:title" content="Neural Tinker · Open-Source App Store">
+  <meta property="og:description" content="Open-source Home Assistant integrations, Lovelace dashboard suites, and instant browser sandboxes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/194886944?v=4&size=512">
+  <title>Neural Tinker · App Store</title>
   <link rel="icon" href="https://avatars.githubusercontent.com/u/194886944?v=4&size=64">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/194886944?v=4&size=180">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
-  <header class="app-bar">
+  <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
+
+  <header id="app-bar" class="app-bar">
     <div class="app-bar-inner">
-      <a id="brand-link" class="brand" href="https://github.com" target="_blank" rel="noopener noreferrer">
+      <a id="brand-link" class="brand" href="https://github.com/neural-tinker" target="_blank" rel="noopener noreferrer">
         <span class="brand-mark" aria-hidden="true">
-          <img id="brand-avatar" src="https://avatars.githubusercontent.com/u/194886944?v=4&size=128" alt="" width="44" height="44">
+          <img id="brand-avatar" src="https://avatars.githubusercontent.com/u/194886944?v=4&size=128" alt="" width="40" height="40">
         </span>
-        <span id="brand-handle">Hub</span>
+        <span class="brand-text">
+          <span id="brand-handle" class="brand-title">@neural-tinker</span>
+          <span class="brand-subtitle">App Store</span>
+        </span>
       </a>
+
+      <div class="search-shell" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </span>
+        <input
+          id="app-search"
+          class="search-input"
+          type="search"
+          placeholder="Search apps, cards & integrations…"
+          aria-label="Search apps, cards, and integrations"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <kbd id="search-kbd" class="search-kbd" aria-hidden="true">/</kbd>
+        <button id="search-clear" class="icon-btn search-clear-btn" type="button" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"></path>
+          </svg>
+        </button>
+      </div>
+
       <div class="app-bar-actions">
+        <a
+          id="github-profile-btn"
+          class="icon-btn"
+          href="https://github.com/neural-tinker"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open GitHub profile"
+          title="GitHub profile"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+          </svg>
+        </a>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
           <svg id="theme-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"></svg>
         </button>
       </div>
     </div>
-    <nav class="tabs-bar" aria-label="Project categories">
+
+    <nav id="top-tabs-nav" class="tabs-bar" aria-label="Store categories" hidden>
       <div id="tabs-list" class="tabs-inner" role="tablist"></div>
     </nav>
   </header>
 
-  <main id="app-main" class="container">
-    <div class="status-card">Loading catalog…</div>
+  <main id="app-main" class="container" tabindex="-1">
+    <h1 class="visually-hidden">Neural Tinker Open-Source App Store</h1>
+    <div class="skeleton-shell" aria-busy="true" aria-label="Loading app catalog">
+      <div class="skeleton-chips">
+        <span class="sk-pill"></span>
+        <span class="sk-pill"></span>
+        <span class="sk-pill"></span>
+        <span class="sk-pill"></span>
+      </div>
+      <div class="skeleton-hero"></div>
+      <div class="skeleton-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
+      <span id="footer-stats" class="footer-stats">Open-Source Catalog</span>
       <span id="footer-sync" class="footer-sync" title="Last synced"></span>
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=5"></script>
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Primary categories" hidden></nav>
+
+  <dialog id="app-sheet" class="app-sheet" closedby="any" aria-labelledby="sheet-app-title">
+    <div id="app-sheet-surface" class="sheet-surface">
+      <div id="sheet-drag-zone" class="sheet-drag-zone" aria-hidden="true">
+        <span class="sheet-drag-handle"></span>
+      </div>
+      <div id="app-sheet-content" class="sheet-content"></div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications"></div>
+  <p class="visually-hidden">Screen reader announcements</p>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script type="module" src="app.js?v=7"></script>
 </body>
 </html>
