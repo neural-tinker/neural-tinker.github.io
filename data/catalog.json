@@ -1,7 +1,37 @@
 {
-  "generatedAt": "2026-12-29T23:38:10.668Z",
+  "generatedAt": "2026-12-30T14:17:26.495Z",
   "owner": "neural-tinker",
   "items": [
+    {
+      "slug": "endless-roadtrip",
+      "name": "Endless Roadtrip",
+      "description": "Continuous first-person WebGL 2 POV Jeep roadtrip ambient screensaver with periodic off-road trail excursions and zero helpers.",
+      "tab": "ha",
+      "section": "card",
+      "tags": [
+        "3D & Spatial"
+      ],
+      "topics": [],
+      "version": "v1.0.2",
+      "releaseNotes": [
+        "Periodic real-time (~5 min default, configurable 1–15 min) and on-demand (mdi:terrain button) Off-Road Jeep Excursions across six biome-tailored 3D trail courses (Muddy Forest Bog, Rocky Foothill Climb, Beach Dunes & Sand, Jungle Mud Washout, Backlot Dirt Whoops, Riverbank Rubble Scramble) with 3D fender roost particles, chunky windshield mud/sand splatter scrubbed by the dual wipers, progressive hood/fender grime that weathers off back on the highway, and an amber 4X4 OLED cluster telltale.",
+        "Top-of-drawer Admin Lock (admin_lock: true default, visible strictly to Home Assistant Admins) and native 7-intent Companion App Haptics (haptics: true, zero audio).",
+        "Upgraded weather_entity in <endless-roadtrip-editor> to native <ha-selector> (with View-Mode chunk warming, domain-diffed hass caching, and 0 <datalist>), switched corner chrome to MDI-first <ha-icon> controls, and aligned .settings-drawer to non-transform inset-inline-end positioning.",
+        "Added a domain-tailored Static GitHub Pages Interactive Sandbox (docs/ + .github/workflows/pages.yml) and streamlined README.md with 100% YAML configuration parity."
+      ],
+      "updatedAt": "2026-12-30T02:47:59Z",
+      "createdAt": "2026-11-28T03:41:30Z",
+      "repoUrl": "https://github.com/neural-tinker/endless-roadtrip",
+      "demoUrl": "https://neural-tinker.github.io/endless-roadtrip/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/endless-roadtrip-story.gif",
+      "poster": "media/endless-roadtrip.webp",
+      "video": "media/endless-roadtrip.mp4",
+      "screenshots": [],
+      "iconUrl": null,
+      "seedHue": 221,
+      "stars": 0,
+      "license": "MIT"
+    },
     {
       "slug": "aether-piano",
       "name": "Aether Piano",
@@ -251,57 +281,6 @@
       ],
       "iconUrl": null,
       "seedHue": 224,
-      "stars": 0,
-      "license": "MIT"
-    },
-    {
-      "slug": "endless-roadtrip",
-      "name": "Endless Roadtrip",
-      "description": "Continuous first-person WebGL 2 POV Jeep roadtrip ambient screensaver with zero helpers.",
-      "tab": "ha",
-      "section": "card",
-      "tags": [
-        "3D & Spatial"
-      ],
-      "topics": [],
-      "version": "v1.0.1",
-      "releaseNotes": [
-        "Migrated Live Settings Gear drawer overrides to safe card-owned persistence (localStorage + per-user frontend/set_user_data) with 0 lovelace/config/save dashboard rewrites, while keeping shared card defaults on native Home Assistant config-changed in <endless-roadtrip-editor>.",
-        "Aligned <ha-card> chrome, .settings-drawer, <endless-roadtrip-editor>, and .picker-badge with native Home Assistant theme CSS custom properties across light and dark modes.",
-        "Refined 2022+ Jeep Wrangler JL cockpit geometry with curved upper windshield corner radii, body-colored inner windshield surround, bulky rounded-corner door-mounted JL side mirror on a twin-ribbed off-road arm, and centered KMH/MPH OLED speedometer (removing the fast-ticking digital clock).",
-        "Added uniform random starting locale selection across all 6 biomes in auto mode and compressed 20:00–05:35 deep nights to ~40s via driver look-around/blink vignettes starting around 20:00 in-sim time."
-      ],
-      "updatedAt": "2026-11-28T19:58:06Z",
-      "createdAt": "2026-11-28T03:41:30Z",
-      "repoUrl": "https://github.com/neural-tinker/endless-roadtrip",
-      "demoUrl": null,
-      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/endless-roadtrip-story.gif",
-      "poster": "media/endless-roadtrip.webp",
-      "video": "media/endless-roadtrip.mp4",
-      "screenshots": [
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/01-hero-overview.png",
-          "label": "Hero Overview"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/02-coastal-golden-hour.png",
-          "label": "Coastal Golden Hour"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/03-city-storm-weather-sync.png",
-          "label": "City Storm Weather Sync"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/04-live-settings-drawer.png",
-          "label": "Live Settings Drawer"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/endless-roadtrip/main/dist/05-fullscreen-panel-cast.png",
-          "label": "Fullscreen Panel Cast"
-        }
-      ],
-      "iconUrl": null,
-      "seedHue": 222,
       "stars": 0,
       "license": "MIT"
     }
