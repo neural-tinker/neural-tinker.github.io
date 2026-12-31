@@ -1,7 +1,128 @@
 {
-  "generatedAt": "2026-12-30T14:17:26.495Z",
+  "generatedAt": "2026-12-31T14:29:59.879Z",
   "owner": "neural-tinker",
   "items": [
+    {
+      "slug": "aisle-flow",
+      "name": "Aisle Flow",
+      "description": "Multi-store shared grocery list card with custom aisles, offline staple lookup, household history, and real-time household sync.",
+      "tab": "ha",
+      "section": "integration",
+      "tags": [
+        "Household"
+      ],
+      "topics": [],
+      "version": "v2.0.7",
+      "releaseNotes": [
+        "Session-Scoped Item Starring: Tap the subtle mdi:star-outline button next to any item's edit box to pin must-buy items in warm amber (mdi:star) to the top of their aisle (sorted alphabetically above unstarred items, with a live ★ N header count pill and \"Star for this trip\" toggle in Edit Item; starred state is never saved to household history).",
+        "Post-Checkout Starred Items Remaining Popup: Pressing Checkout while un-purchased starred items remain keeps them on the list and opens a native <dialog> reminder popup with aisle badges, quantities, notes, one-tap Jump to Item scroll + highlight, and an overflow Unstar Remaining action (toggle_item_star & clear_store_stars mutations).",
+        "Migrated all card modals (Create Store List, Quick Add, Edit Item, Starred Items Remaining) and the Item Photo Lightbox to native Shadow-DOM Top-Layer <dialog>.showModal() dialogs (MODAL-) with single icon-first headers (mdi:close, mdi:dots-horizontal overflow menu, mdi:check confirm) and zero sticky footer bars.",
+        "Switched .settings-drawer in both <aisle-flow> and <aisle-flow-history> to non-transform inset-inline-end positioning and assigned entry.runtime_data in async_setup_entry (WBI-LIFECYCLE)."
+      ],
+      "updatedAt": "2026-12-31T04:10:17Z",
+      "createdAt": "2026-11-28T01:47:23Z",
+      "repoUrl": "https://github.com/neural-tinker/aisle-flow",
+      "demoUrl": "https://neural-tinker.github.io/aisle-flow/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/dist/aisle-flow-story.gif",
+      "poster": "media/aisle-flow.webp",
+      "video": "media/aisle-flow.mp4",
+      "screenshots": [],
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/custom_components/aisle_flow/brand/icon@2x.png",
+      "seedHue": 226,
+      "stars": 0,
+      "license": "MIT"
+    },
+    {
+      "slug": "prism-metrics",
+      "name": "Prism Metrics",
+      "description": "7-card zero-helper Home Assistant visual telemetry suite (Bar, Gauge, Sparkline, Radial, Stat, Stack & Bullet) with 2D/3D styling and 3-tier severity coloring.",
+      "tab": "ha",
+      "section": "card",
+      "tags": [
+        "Telemetry & Tools",
+        "3D & Spatial"
+      ],
+      "topics": [],
+      "version": "v1.1.4",
+      "releaseNotes": [
+        "Top-of-drawer Admin Lock (admin_lock: true by default) visible only to Home Assistant Admins, hiding the Settings Gear and locking card settings for non-admin accounts while keeping all controls available to Admins.",
+        "MDI-First <ha-icon icon=\"mdi:...\"> iconography across card chrome, telemetry entity badges, suite headers, and editor controls (with offline/Cast inline SVG fallback only when <ha-icon> is unregistered).",
+        "Support for hass.formatEntityName for automatic Home Assistant entity display naming.",
+        "Upgraded <prism--editor> to lazy-warm Home Assistant's native <ha-selector> entity & MDI icon pickers in View Mode with memoized schemas, domain-scoped hass signature diffing, and :focus-within / pointer interaction deferral."
+      ],
+      "updatedAt": "2026-12-30T19:14:09Z",
+      "createdAt": "2026-12-02T03:27:34Z",
+      "repoUrl": "https://github.com/neural-tinker/prism-metrics",
+      "demoUrl": "https://neural-tinker.github.io/prism-metrics/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/prism-metrics/main/dist/prism-metrics-story.gif",
+      "poster": "media/prism-metrics.webp",
+      "video": "media/prism-metrics.mp4",
+      "screenshots": [],
+      "iconUrl": null,
+      "seedHue": 41,
+      "stars": 1,
+      "license": "MIT"
+    },
+    {
+      "slug": "room-snap",
+      "name": "RoomSnap",
+      "description": "Casual-first 2.5D isometric wireframe floorplan and single-room spatial dashboard.",
+      "tab": "ha",
+      "section": "card",
+      "tags": [
+        "Telemetry & Tools",
+        "3D & Spatial"
+      ],
+      "topics": [],
+      "version": "v1.0.5",
+      "releaseNotes": [
+        "Top-of-drawer Admin Lock (admin_lock: true by default, visible exclusively to Home Assistant Admins) to restrict card configuration and hide the live Settings Gear from non-admin household/kiosk accounts.",
+        "Home Assistant Companion App Haptics (haptics: true by default) dispatching tactile feedback via window CustomEvent(\"haptic\") across all 7 official intents (light, medium, heavy, selection, success, warning, failure) with zero audio output.",
+        "Tailored 2-story interactive GitHub Pages Live Demo (docs/) featuring 1-click view presets (Full Home, 2-Story Exploded, Single Room, Build Mode) and live Home Controls for lights, motorized window shades, front door/deadbolt sensors, and room climate.",
+        "Upgraded card toolbars, utility controls, Parts Box, Placement Banner, and Build Detail Inspector to MDI-first <ha-icon> iconography with hover tooltips and ARIA labels while keeping descriptive text labels in the Settings Drawer."
+      ],
+      "updatedAt": "2026-12-30T19:12:17Z",
+      "createdAt": "2026-11-27T21:47:54Z",
+      "repoUrl": "https://github.com/neural-tinker/room-snap",
+      "demoUrl": "https://neural-tinker.github.io/room-snap/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/room-snap-story.gif",
+      "poster": "media/room-snap.webp",
+      "video": "media/room-snap.mp4",
+      "screenshots": [],
+      "iconUrl": null,
+      "seedHue": 202,
+      "stars": 0,
+      "license": "MIT"
+    },
+    {
+      "slug": "home-chronicle",
+      "name": "HomeChronicle",
+      "description": "Household RPG Spark Quests, streaks, On This Day almanac, and Appliance House Chat.",
+      "tab": "ha",
+      "section": "integration",
+      "tags": [
+        "Household"
+      ],
+      "topics": [],
+      "version": "v1.0.1",
+      "releaseNotes": [
+        "Built-in Local Storyteller & Spark Pulse (home_chronicle.spark_pulse): Added instant Spark Pulse check-in (+75 XP First Spark Check-In starter quest + daily +15 XP bonus), automatic 10-archetype Appliance Cast roles/icons with cooldown-guarded local Jinja2 appliance quips, and free local quest shuffling across the 10-quest device-tailored Spark Quest pool (0 external API calls in lite mode).",
+        "Crystal-Clear Spark Quests & Top-Layer Modals (MODAL-): Added explicit \"How to Complete\" checklists, tappable matched home device chips (opening Home Assistant's native More Info dialog), human-readable progress labels, a Quest & Streak Detail Inspector <dialog>, and an in-card AI & Household Setup (mdi:tune-variant) <dialog> with live Test Agent Connection and discovered Conversation Agent selection.",
+        "Card Configuration Updates: Added show_setup_banner (true default) for Admin quick-start tips in Local Mode and raised default card_height to 660."
+      ],
+      "updatedAt": "2026-12-30T19:09:38Z",
+      "createdAt": "2026-12-17T00:33:38Z",
+      "repoUrl": "https://github.com/neural-tinker/home-chronicle",
+      "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/dist/home-chronicle-story.gif",
+      "poster": "media/home-chronicle.webp",
+      "video": "media/home-chronicle.mp4",
+      "screenshots": [],
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/custom_components/home_chronicle/brand/icon@2x.png",
+      "seedHue": 226,
+      "stars": 0,
+      "license": "MIT"
+    },
     {
       "slug": "endless-roadtrip",
       "name": "Endless Roadtrip",
@@ -141,146 +262,6 @@
       "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/rest-less/main/custom_components/rest_less/brand/icon@2x.png",
       "seedHue": 202,
-      "stars": 0,
-      "license": "MIT"
-    },
-    {
-      "slug": "home-chronicle",
-      "name": "HomeChronicle",
-      "description": "Household RPG streaks, achievements, On This Day almanac, and Appliance Group Chat.",
-      "tab": "ha",
-      "section": "integration",
-      "tags": [
-        "Household"
-      ],
-      "topics": [],
-      "version": "v1.0.0",
-      "releaseNotes": [
-        "Initial public release of HomeChronicle (home_chronicle), a passive Shadow Observer custom integration and companion Lovelace card (custom:home-chronicle).",
-        "Path A (lite Local Default): Zero external API calls, deterministic avoidance and habit streaks, domain/device_class-bound RPG quests, local Home Narrator Jinja2 voice, and midnight \"On This Day\" yearly almanac snapshots stored in .storage/home_chronicle.",
-        "Path B (full Assist / LLM): Single-flight conversation.process governor with 4-layer budget/cooldown shield, curated & custom narrator personas, schema-quarantined bespoke quests, and multi-appliance Group Chat with opt-in person. privacy tiers.",
-        "Companion Card (custom:home-chronicle): MDI-first navigation, top-of-drawer Admin Lock, native Home Assistant theme tokens, 7-intent Companion App Haptics, automatic Lovelace resource registration, and clean async_remove_entry uninstall."
-      ],
-      "updatedAt": "2026-12-17T00:34:07Z",
-      "createdAt": "2026-12-17T00:33:38Z",
-      "repoUrl": "https://github.com/neural-tinker/home-chronicle",
-      "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
-      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/dist/home-chronicle-story.gif",
-      "poster": "media/home-chronicle.webp",
-      "video": "media/home-chronicle.mp4",
-      "screenshots": [],
-      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/custom_components/home_chronicle/brand/icon@2x.png",
-      "seedHue": 226,
-      "stars": 0,
-      "license": "MIT"
-    },
-    {
-      "slug": "aisle-flow",
-      "name": "Aisle Flow",
-      "description": "Multi-store shared grocery list card with custom aisles, offline staple lookup, household history, and real-time household sync.",
-      "tab": "ha",
-      "section": "integration",
-      "tags": [
-        "Household"
-      ],
-      "topics": [],
-      "version": "v2.0.6",
-      "releaseNotes": [
-        "Single-file Home Assistant Companion App Haptics (window CustomEvent(\"haptic\"), zero audio) across all 7 native tactile intents (light, medium, heavy, selection, warning, success, failure) in both <aisle-flow> and <aisle-flow-history>.",
-        "haptics (Haptic Feedback, default true) toggle in <aisle-flow-editor> and <aisle-flow-history-editor>, persisted in .storage/aisle_flow card_settings, with zero passive buzzes on initial mount, set hass(), or remote household broadcasts."
-      ],
-      "updatedAt": "2026-12-15T03:16:06Z",
-      "createdAt": "2026-11-28T01:47:23Z",
-      "repoUrl": "https://github.com/neural-tinker/aisle-flow",
-      "demoUrl": "https://neural-tinker.github.io/aisle-flow/",
-      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/dist/aisle-flow-story.gif",
-      "poster": "media/aisle-flow.webp",
-      "video": "media/aisle-flow.mp4",
-      "screenshots": [],
-      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aisle-flow/main/custom_components/aisle_flow/brand/icon@2x.png",
-      "seedHue": 226,
-      "stars": 0,
-      "license": "MIT"
-    },
-    {
-      "slug": "prism-metrics",
-      "name": "Prism Metrics",
-      "description": "7-card zero-helper Home Assistant visual telemetry suite (Bar, Gauge, Sparkline, Radial, Stat, Stack & Bullet) with 2D/3D styling and 3-tier severity coloring.",
-      "tab": "ha",
-      "section": "card",
-      "tags": [
-        "Telemetry & Tools",
-        "3D & Spatial"
-      ],
-      "topics": [],
-      "version": "v1.1.3",
-      "releaseNotes": [
-        "Native Home Assistant Companion App Haptics (haptics: true by default, zero audio) across all 8 suite elements and editors with a \"Haptic Feedback\" toggle in <prism--editor>.",
-        "Searchable hass.states-backed Shadow DOM Entity & MDI Icon combobox fallback alongside native Home Assistant <ha-selector> pickers so editors work seamlessly in both Home Assistant Core and static GitHub Pages sandboxes.",
-        "Upgraded the static GitHub Pages interactive demo (docs/) with all 8 suite cards, domain telemetry sensors, quick-switch presets, and an offline live telemetry simulator.",
-        "Switched HACS installation documentation to Default Catalog mode following hacs/default approval."
-      ],
-      "updatedAt": "2026-12-13T21:36:29Z",
-      "createdAt": "2026-12-02T03:27:34Z",
-      "repoUrl": "https://github.com/neural-tinker/prism-metrics",
-      "demoUrl": "https://neural-tinker.github.io/prism-metrics/",
-      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/prism-metrics/main/dist/prism-metrics-story.gif",
-      "poster": "media/prism-metrics.webp",
-      "video": "media/prism-metrics.mp4",
-      "screenshots": [],
-      "iconUrl": null,
-      "seedHue": 41,
-      "stars": 1,
-      "license": "MIT"
-    },
-    {
-      "slug": "room-snap",
-      "name": "RoomSnap",
-      "description": "Casual-first 2.5D isometric wireframe floorplan and single-room spatial dashboard.",
-      "tab": "ha",
-      "section": "card",
-      "tags": [
-        "Telemetry & Tools",
-        "3D & Spatial"
-      ],
-      "topics": [],
-      "version": "v1.0.4",
-      "releaseNotes": [
-        "Static GitHub Pages Interactive Sandbox (docs/index.html, docs/sandbox-harness.js, docs/sandbox-config.json, and .github/workflows/pages.yml) simulating 5 interactive Home Assistant entity domains so users can try RoomSnap live in the browser without installing Home Assistant.",
-        "Replaced read-only lovelace/config dashboard scanning in <room-snap-editor> Copy Layout Into This Card with a card-owned frontend/_system_data blueprint index (room_snap_blueprint_index), ensuring 0 lovelace/config or lovelace/config/save calls across the entire bundle.",
-        "Encapsulated temporary config-export <a download> and clipboard-fallback <textarea> nodes strictly inside Shadow DOM (this.shadowRoot) for 100% Home Assistant Well-Behaved Card (WB-CONTAINER) compliance."
-      ],
-      "updatedAt": "2026-12-07T23:25:19Z",
-      "createdAt": "2026-11-27T21:47:54Z",
-      "repoUrl": "https://github.com/neural-tinker/room-snap",
-      "demoUrl": "https://neural-tinker.github.io/room-snap/",
-      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/room-snap-story.gif",
-      "poster": "media/room-snap.webp",
-      "video": "media/room-snap.mp4",
-      "screenshots": [
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/01-hero-overview.png",
-          "label": "Hero Overview"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/02-spatial-build-inspector.png",
-          "label": "Spatial Build Inspector"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/03-single-room-kiosk-guard.png",
-          "label": "Single Room Kiosk Guard"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/04-live-settings-drawer.png",
-          "label": "Live Settings Drawer"
-        },
-        {
-          "url": "https://raw.githubusercontent.com/neural-tinker/room-snap/main/dist/05-fullscreen-panel-cast.png",
-          "label": "Fullscreen Panel Cast"
-        }
-      ],
-      "iconUrl": null,
-      "seedHue": 224,
       "stars": 0,
       "license": "MIT"
     }
