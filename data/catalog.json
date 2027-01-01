@@ -1,7 +1,64 @@
 {
-  "generatedAt": "2026-12-31T14:29:59.879Z",
+  "generatedAt": "2027-01-01T14:56:38.654Z",
   "owner": "neural-tinker",
   "items": [
+    {
+      "slug": "aether-meditation",
+      "name": "Aether Meditation",
+      "description": "Procedural meditation console with pure-NumPy singing bowls, throat singing, wordless Om choir, Pranayama breath/mala pacing, Yoga Nidra arcs (up to 1 hr), and portable MP3 export.",
+      "tab": "ha",
+      "section": "integration",
+      "tags": [
+        "Audio & Media"
+      ],
+      "topics": [],
+      "version": "v1.0.2",
+      "releaseNotes": [
+        "Fixed window.customCards documentationURL in custom_components/aether_meditation/frontend/aether-meditation.js so Home Assistant's card help link points to the public standalone repository (https://github.com/neural-tinker/aether-meditation) instead of returning a 404."
+      ],
+      "updatedAt": "2027-01-01T03:57:51Z",
+      "createdAt": "2027-01-01T02:37:34Z",
+      "repoUrl": "https://github.com/neural-tinker/aether-meditation",
+      "demoUrl": "https://neural-tinker.github.io/aether-meditation/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-meditation/main/dist/aether-meditation-story.gif",
+      "poster": "media/aether-meditation.webp",
+      "video": "media/aether-meditation.mp4",
+      "screenshots": [],
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aether-meditation/main/custom_components/aether_meditation/brand/icon@2x.png",
+      "seedHue": 226,
+      "stars": 0,
+      "license": "MIT"
+    },
+    {
+      "slug": "home-chronicle",
+      "name": "HomeChronicle",
+      "description": "Household appliance group chat moderated in first person by your home itself.",
+      "tab": "ha",
+      "section": "integration",
+      "tags": [
+        "Household"
+      ],
+      "topics": [],
+      "version": "v1.0.2",
+      "releaseNotes": [
+        "Single-View Household Appliance Group Chat Pivot: Streamlined HomeChronicle into one focused chronological group chat where 10–20 major household appliances banter and react to real state changes while The House (house_name) moderates in first person (observant_home, weary_foundation, dignified_manor, smart_chassis, deadpan_house, or custom)—removing RPG quests, streaks, XP, and multi-tab clutter.",
+        "Smart 10–20 Appliance Cast Discovery & Multi-Turn Local Rivalry Banter (lite Default): Auto-discovers up to 20 major household entities during setup with an 18-archetype cast roster, power-regime standby jitter filtering (< 15 W ignored), repeat-burst detection, and cross-appliance rivalry comebacks (Patio Door vs. Thermostat, Washer vs. Dryer, Grid Accountant surges, and House chime-ins) with 0 external API calls.",
+        "Assist / Local LLM Group Chat (full Mode): Connects any generative Home Assistant Conversation Agent (Ollama, OpenAI, Gemini, Anthropic, or LLM-backed Assist; rejects non-generative intent pipelines) with live cast state + 8-message chat memory, 40/day banter quota, 45s scene batching, and automatic local fallback.",
+        "Top-Layer Household Cast & AI Setup Modal & Updated Entities/Services/YAML: Ships a single-header <dialog> (MODAL-) with native <ha-selector> entity picking and inline personality editing, exposes 4 focused entities and 3 services (home_chronicle.prompt_banter, home_chronicle.dismiss_chat_message, home_chronicle.clear_chat_history), and updates card YAML options (show_cast_bar, show_trigger_context, max_chat_messages: 30, card_height: 620, removing default_tab and show_streaks)."
+      ],
+      "updatedAt": "2027-01-01T02:33:58Z",
+      "createdAt": "2026-12-17T00:33:38Z",
+      "repoUrl": "https://github.com/neural-tinker/home-chronicle",
+      "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/dist/home-chronicle-story.gif",
+      "poster": "media/home-chronicle.webp",
+      "video": "media/home-chronicle.mp4",
+      "screenshots": [],
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/custom_components/home_chronicle/brand/icon@2x.png",
+      "seedHue": 226,
+      "stars": 0,
+      "license": "MIT"
+    },
     {
       "slug": "aisle-flow",
       "name": "Aisle Flow",
@@ -12,14 +69,13 @@
         "Household"
       ],
       "topics": [],
-      "version": "v2.0.7",
+      "version": "v2.0.10",
       "releaseNotes": [
-        "Session-Scoped Item Starring: Tap the subtle mdi:star-outline button next to any item's edit box to pin must-buy items in warm amber (mdi:star) to the top of their aisle (sorted alphabetically above unstarred items, with a live ★ N header count pill and \"Star for this trip\" toggle in Edit Item; starred state is never saved to household history).",
-        "Post-Checkout Starred Items Remaining Popup: Pressing Checkout while un-purchased starred items remain keeps them on the list and opens a native <dialog> reminder popup with aisle badges, quantities, notes, one-tap Jump to Item scroll + highlight, and an overflow Unstar Remaining action (toggle_item_star & clear_store_stars mutations).",
-        "Migrated all card modals (Create Store List, Quick Add, Edit Item, Starred Items Remaining) and the Item Photo Lightbox to native Shadow-DOM Top-Layer <dialog>.showModal() dialogs (MODAL-) with single icon-first headers (mdi:close, mdi:dots-horizontal overflow menu, mdi:check confirm) and zero sticky footer bars.",
-        "Switched .settings-drawer in both <aisle-flow> and <aisle-flow-history> to non-transform inset-inline-end positioning and assigned entry.runtime_data in async_setup_entry (WBI-LIFECYCLE)."
+        "4-View Grocery Insights Suite (<aisle-flow-history>): Replaced the legacy bar graph with an MDI-first 4-view analytics suite—Trending (horizontal staples leaderboard with period-over-period ▲ +N / New deltas, Top Bought vs. Rising Fastest sorting, and median repeat-cycle cadence), Breakdown (interactive By Aisle / By Store SVG Donut chart with %-share legend and tap-slice filtering), Timeline (smooth SVG Line + Area chart tracking items purchased and distinct checkout_id shopping trips), and Restock (Due-Soon Watchlist with 1-tap mdi:cart-plus Quick-Add back to a store list).",
+        "Insights Configuration & Legacy Compatibility: Updated default_chart_mode to \"trending\" | \"breakdown\" | \"timeline\" | \"restock\" (default \"trending\"), automatically mapping legacy \"by_item\" to \"trending\" and \"over_time\" to \"timeline\" across backend and frontend normalization.",
+        "Pre-Checkout Starred Items Left Layout: Moved the green Checkout button (mdi:cart-check) in the pre-checkout Starred Items Left <dialog> directly underneath the remaining starred items list so shoppers review remaining must-buy items before confirming checkout."
       ],
-      "updatedAt": "2026-12-31T04:10:17Z",
+      "updatedAt": "2027-01-01T02:28:14Z",
       "createdAt": "2026-11-28T01:47:23Z",
       "repoUrl": "https://github.com/neural-tinker/aisle-flow",
       "demoUrl": "https://neural-tinker.github.io/aisle-flow/",
@@ -91,35 +147,6 @@
       "screenshots": [],
       "iconUrl": null,
       "seedHue": 202,
-      "stars": 0,
-      "license": "MIT"
-    },
-    {
-      "slug": "home-chronicle",
-      "name": "HomeChronicle",
-      "description": "Household RPG Spark Quests, streaks, On This Day almanac, and Appliance House Chat.",
-      "tab": "ha",
-      "section": "integration",
-      "tags": [
-        "Household"
-      ],
-      "topics": [],
-      "version": "v1.0.1",
-      "releaseNotes": [
-        "Built-in Local Storyteller & Spark Pulse (home_chronicle.spark_pulse): Added instant Spark Pulse check-in (+75 XP First Spark Check-In starter quest + daily +15 XP bonus), automatic 10-archetype Appliance Cast roles/icons with cooldown-guarded local Jinja2 appliance quips, and free local quest shuffling across the 10-quest device-tailored Spark Quest pool (0 external API calls in lite mode).",
-        "Crystal-Clear Spark Quests & Top-Layer Modals (MODAL-): Added explicit \"How to Complete\" checklists, tappable matched home device chips (opening Home Assistant's native More Info dialog), human-readable progress labels, a Quest & Streak Detail Inspector <dialog>, and an in-card AI & Household Setup (mdi:tune-variant) <dialog> with live Test Agent Connection and discovered Conversation Agent selection.",
-        "Card Configuration Updates: Added show_setup_banner (true default) for Admin quick-start tips in Local Mode and raised default card_height to 660."
-      ],
-      "updatedAt": "2026-12-30T19:09:38Z",
-      "createdAt": "2026-12-17T00:33:38Z",
-      "repoUrl": "https://github.com/neural-tinker/home-chronicle",
-      "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
-      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/dist/home-chronicle-story.gif",
-      "poster": "media/home-chronicle.webp",
-      "video": "media/home-chronicle.mp4",
-      "screenshots": [],
-      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/custom_components/home_chronicle/brand/icon@2x.png",
-      "seedHue": 226,
       "stars": 0,
       "license": "MIT"
     },
