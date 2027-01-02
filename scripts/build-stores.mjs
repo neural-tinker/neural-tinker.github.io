@@ -1,9 +1,10 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ASSET_VERSION = "9";
+const ASSET_VERSION = "10";
 const AVATAR_BASE = "https://avatars.githubusercontent.com/u/194886944?v=4";
 
 const STORE_ICONS = {
@@ -115,18 +116,28 @@ function esc(str = "") {
   }[c]));
 }
 
-async function readCounts() {
+async function readCatalogMeta() {
   try {
     const raw = await readFile(join(ROOT_DIR, "data", "catalog.json"), "utf8");
     const parsed = JSON.parse(raw);
     const items = Array.isArray(parsed.items) ? parsed.items : [];
+    const catalogVersion = createHash("sha256")
+      .update(JSON.stringify(items))
+      .digest("hex")
+      .slice(0, 10);
     return {
-      all: items.length,
-      ha: items.filter((i) => i.tab === "ha").length,
-      pwa: items.filter((i) => i.tab === "pwa").length,
+      counts: {
+        all: items.length,
+        ha: items.filter((i) => i.tab === "ha").length,
+        pwa: items.filter((i) => i.tab === "pwa").length,
+      },
+      catalogVersion,
     };
   } catch {
-    return { all: 0, ha: 0, pwa: 0 };
+    return {
+      counts: { all: 0, ha: 0, pwa: 0 },
+      catalogVersion: "",
+    };
   }
 }
 
@@ -155,12 +166,13 @@ function renderMenuLinks(activeStoreId, counts) {
   }).join("\n");
 }
 
-function renderStoreHtml(store, counts) {
+function renderStoreHtml(store, counts, catalogVersion) {
   const triggerIcon = STORE_ICONS[store.id];
   const menuLinks = renderMenuLinks(store.id, counts);
+  const versionAttr = catalogVersion ? ` data-catalog-version="${esc(catalogVersion)}"` : "";
 
   return `<!DOCTYPE html>
-<html lang="en" data-tab="${esc(store.dataTab)}" data-store="${esc(store.id)}">
+<html lang="en" data-tab="${esc(store.dataTab)}" data-store="${esc(store.id)}"${versionAttr}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -368,12 +380,14 @@ function renderManifest(store) {
   );
 }
 
-const counts = await readCounts();
+const { counts, catalogVersion } = await readCatalogMeta();
 
 for (const store of STORES) {
   const dir = store.outDir ? join(ROOT_DIR, store.outDir) : ROOT_DIR;
   await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, "index.html"), renderStoreHtml(store, counts));
+  await writeFile(join(dir, "index.html"), renderStoreHtml(store, counts, catalogVersion));
   await writeFile(join(dir, "manifest.webmanifest"), renderManifest(store));
-  console.log(`Generated ${store.href}index.html & manifest.webmanifest (count: ${counts[store.id]})`);
+  console.log(
+    `Generated ${store.href}index.html & manifest.webmanifest (count: ${counts[store.id]}, v: ${catalogVersion || "none"})`
+  );
 }

@@ -2,10 +2,16 @@ name: Update Catalog
 
 on:
   workflow_dispatch:
+    inputs:
+      force_transcode:
+        description: "Force re-download and re-transcode all story GIFs"
+        required: false
+        default: false
+        type: boolean
   repository_dispatch:
     types: [catalog-sync, release-published]
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: write
@@ -30,8 +36,13 @@ jobs:
       - name: Fetch repository metadata
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_TRANSCODE: ${{ inputs.force_transcode || false }}
         run: |
-          node scripts/fetch-catalog.mjs
+          if [ "$FORCE_TRANSCODE" = "true" ]; then
+            node scripts/fetch-catalog.mjs --force
+          else
+            node scripts/fetch-catalog.mjs
+          fi
           node scripts/build-stores.mjs
 
       - name: Commit catalog if changed

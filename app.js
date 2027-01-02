@@ -11,7 +11,8 @@ const STORE_ROOT = new URL("./", import.meta.url);
 function resolveAssetUrl(path) {
   if (!path) return "";
   if (/^(https?:|data:|blob:|\/)/i.test(path)) return path;
-  return new URL(path, STORE_ROOT).pathname;
+  const resolved = new URL(path, STORE_ROOT);
+  return `${resolved.pathname}${resolved.search}`;
 }
 
 function storeIconSvg(storeId, size = 14) {
@@ -1196,7 +1197,12 @@ async function init() {
 
   let catalog;
   try {
-    const res = await fetch(new URL("data/catalog.json", STORE_ROOT));
+    const catalogUrl = new URL("data/catalog.json", STORE_ROOT);
+    const catalogVer = document.documentElement.dataset.catalogVersion;
+    if (catalogVer) {
+      catalogUrl.searchParams.set("v", catalogVer);
+    }
+    const res = await fetch(catalogUrl, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     catalog = await res.json();
   } catch (err) {

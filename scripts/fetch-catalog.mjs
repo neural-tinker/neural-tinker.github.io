@@ -1,13 +1,15 @@
 import { execFile } from "node:child_process";
-import { mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
 const OWNER = process.env.GITHUB_REPOSITORY_OWNER || "neural-tinker";
 const TOKEN = process.env.GITHUB_TOKEN;
+const FORCE_TRANSCODE = process.argv.includes("--force");
 
 const apiHeaders = {
   Accept: "application/vnd.github+json",
+  "Cache-Control": "no-cache",
   "User-Agent": "github-pages-hub-builder",
   ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
 };
@@ -25,14 +27,67 @@ async function getJson(url) {
       return null;
     }
   }
-  const res = await fetch(url, isApi ? { headers: apiHeaders } : undefined);
+  const res = await fetch(url, isApi ? { headers: apiHeaders } : { cache: "no-cache" });
   if (!res.ok) return null;
   return res.json();
 }
 
-async function urlExists(url) {
-  const res = await fetch(url, { method: "HEAD" });
-  return res.ok;
+async function fetchGitBlobBuffer(repoName, blobSha, fallbackUrl) {
+  const endpoint = `repos/${OWNER}/${repoName}/git/blobs/${blobSha}`;
+  if (TOKEN) {
+    const res = await fetch(`https://api.github.com/${endpoint}`, {
+      headers: {
+        ...apiHeaders,
+        Accept: "application/vnd.github.raw+json",
+      },
+    });
+    if (res.ok) {
+      return Buffer.from(await res.arrayBuffer());
+    }
+  } else {
+    try {
+      const { stdout } = await execFileAsync(
+        "gh",
+        ["api", "-H", "Accept: application/vnd.github.raw+json", endpoint],
+        { encoding: "buffer", maxBuffer: 50 * 1024 * 1024 }
+      );
+      if (stdout?.length) return stdout;
+    } catch {
+      // Fall through to direct fetch fallback when gh is unavailable
+    }
+  }
+
+  if (!fallbackUrl) return null;
+  const fallbackRes = await fetch(fallbackUrl, { cache: "no-cache" });
+  if (!fallbackRes.ok) return null;
+  return Buffer.from(await fallbackRes.arrayBuffer());
+}
+
+async function fileExists(path) {
+  try {
+    const s = await stat(path);
+    return s.isFile() && s.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+function shortSha(sha) {
+  return typeof sha === "string" && sha.length ? sha.slice(0, 10) : "";
+}
+
+function latestIsoDate(...dates) {
+  let best = null;
+  let bestMs = -Infinity;
+  for (const d of dates) {
+    if (!d) continue;
+    const ms = Date.parse(d);
+    if (Number.isFinite(ms) && ms > bestMs) {
+      bestMs = ms;
+      best = d;
+    }
+  }
+  return best;
 }
 
 function rgbToHsl(r, g, b) {
@@ -110,15 +165,44 @@ async function extractSeedHue(imagePathOrUrl, slug) {
   }
 }
 
-async function extractMedia(slug, gifUrl) {
-  const res = await fetch(gifUrl);
-  if (!res.ok) return { poster: null, video: null };
+async function resolveMedia({ slug, storyGif, fallbackGifUrl, prevItem, activeMediaFiles }) {
+  if (!storyGif?.sha) {
+    return { poster: null, video: null, posterDiskPath: null, reused: false };
+  }
 
-  const tmpGif = `/tmp/${slug}.gif`;
-  const posterPath = `media/${slug}.webp`;
-  const videoPath = `media/${slug}.mp4`;
+  const ver = shortSha(storyGif.sha);
+  const posterFile = `${slug}.webp`;
+  const videoFile = `${slug}.mp4`;
+  const posterPath = `media/${posterFile}`;
+  const videoPath = `media/${videoFile}`;
 
-  const buf = Buffer.from(await res.arrayBuffer());
+  const hasPosterOnDisk = await fileExists(posterPath);
+  const hasVideoOnDisk = await fileExists(videoPath);
+  const prevExpectedVideo = prevItem ? Boolean(prevItem.video) : true;
+
+  if (
+    !FORCE_TRANSCODE &&
+    prevItem?.storyGifSha === storyGif.sha &&
+    hasPosterOnDisk &&
+    (!prevExpectedVideo || hasVideoOnDisk)
+  ) {
+    activeMediaFiles.add(posterFile);
+    if (hasVideoOnDisk) activeMediaFiles.add(videoFile);
+    console.log(`  ${slug}: story GIF unchanged (${ver}), reusing cached media`);
+    return {
+      poster: `${posterPath}?v=${ver}`,
+      video: hasVideoOnDisk ? `${videoPath}?v=${ver}` : null,
+      posterDiskPath: posterPath,
+      reused: true,
+    };
+  }
+
+  const buf = await fetchGitBlobBuffer(slug, storyGif.sha, `${fallbackGifUrl}?v=${ver}`);
+  if (!buf) {
+    return { poster: null, video: null, posterDiskPath: null, reused: false };
+  }
+
+  const tmpGif = `/tmp/${slug}-${ver}.gif`;
   await writeFile(tmpGif, buf);
 
   // 1. Extract frame 1 -> crisp static WebP poster
@@ -132,6 +216,7 @@ async function extractMedia(slug, gifUrl) {
   ]);
 
   // 2. Transcode animated GIF -> compact hardware-decoded H.264 MP4 loop
+  await rm(videoPath, { force: true });
   let hasVideo = false;
   try {
     await execFileAsync("ffmpeg", [
@@ -156,39 +241,70 @@ async function extractMedia(slug, gifUrl) {
   const videoStat = hasVideo ? await stat(videoPath) : null;
   await rm(tmpGif, { force: true });
 
+  activeMediaFiles.add(posterFile);
+  if (hasVideo) activeMediaFiles.add(videoFile);
+
   const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
   console.log(
-    `  ${slug}: ${kb(buf.length)} GIF -> ${kb(posterStat.size)} WebP` +
+    `  ${slug}: ${kb(buf.length)} GIF (${ver}) -> ${kb(posterStat.size)} WebP` +
       (videoStat ? ` + ${kb(videoStat.size)} MP4` : "")
   );
 
   return {
-    poster: posterPath,
-    video: hasVideo ? videoPath : null,
+    poster: `${posterPath}?v=${ver}`,
+    video: hasVideo ? `${videoPath}?v=${ver}` : null,
+    posterDiskPath: posterPath,
+    reused: false,
   };
 }
 
 async function findAppIcon(repoName, branch, section) {
   const rawBase = `https://raw.githubusercontent.com/${OWNER}/${repoName}/${branch}`;
+  const refQuery = `?ref=${encodeURIComponent(branch)}`;
 
   if (section === "integration") {
     const entries = await getJson(
-      `https://api.github.com/repos/${OWNER}/${repoName}/contents/custom_components`
+      `https://api.github.com/repos/${OWNER}/${repoName}/contents/custom_components${refQuery}`
     );
     if (Array.isArray(entries)) {
       const domainDir = entries.find((e) => e.type === "dir");
       if (domainDir) {
-        for (const file of ["icon@2x.png", "icon.png"]) {
-          const candidate = `${rawBase}/custom_components/${domainDir.name}/brand/${file}`;
-          if (await urlExists(candidate)) return candidate;
+        const brandEntries = await getJson(
+          `https://api.github.com/repos/${OWNER}/${repoName}/contents/custom_components/${domainDir.name}/brand${refQuery}`
+        );
+        if (Array.isArray(brandEntries)) {
+          for (const file of ["icon@2x.png", "icon.png"]) {
+            const hit = brandEntries.find((e) => e.type === "file" && e.name === file);
+            if (hit) {
+              const ver = hit.sha ? `?v=${shortSha(hit.sha)}` : "";
+              return `${rawBase}/custom_components/${domainDir.name}/brand/${file}${ver}`;
+            }
+          }
         }
       }
     }
   }
 
-  for (const relPath of ["brand/icon@2x.png", "brand/icon.png", "docs/icon.png", "docs/icon.svg", "icon.png"]) {
-    const candidate = `${rawBase}/${relPath}`;
-    if (await urlExists(candidate)) return candidate;
+  for (const dir of ["brand", "docs", ""]) {
+    const endpoint = dir
+      ? `https://api.github.com/repos/${OWNER}/${repoName}/contents/${dir}${refQuery}`
+      : `https://api.github.com/repos/${OWNER}/${repoName}/contents${refQuery}`;
+    const candidates =
+      dir === "brand"
+        ? ["icon@2x.png", "icon.png"]
+        : dir === "docs"
+          ? ["icon.png", "icon.svg"]
+          : ["icon.png"];
+    const entries = await getJson(endpoint);
+    if (!Array.isArray(entries)) continue;
+    for (const file of candidates) {
+      const hit = entries.find((e) => e.type === "file" && e.name === file);
+      if (hit) {
+        const relPath = dir ? `${dir}/${file}` : file;
+        const ver = hit.sha ? `?v=${shortSha(hit.sha)}` : "";
+        return `${rawBase}/${relPath}${ver}`;
+      }
+    }
   }
 
   return null;
@@ -204,13 +320,16 @@ function formatScreenshotLabel(filename) {
 
 async function inspectDistAssets(repoName, branch) {
   const entries = await getJson(
-    `https://api.github.com/repos/${OWNER}/${repoName}/contents/dist`
+    `https://api.github.com/repos/${OWNER}/${repoName}/contents/dist?ref=${encodeURIComponent(branch)}`
   );
-  if (!Array.isArray(entries)) return { hasStoryGif: false, screenshots: [] };
+  if (!Array.isArray(entries)) return { storyGif: null, screenshots: [] };
 
   const rawDist = `https://raw.githubusercontent.com/${OWNER}/${repoName}/${branch}/dist`;
   const storyName = `${repoName}-story.gif`;
-  const hasStoryGif = entries.some((e) => e.type === "file" && e.name === storyName);
+  const storyEntry = entries.find((e) => e.type === "file" && e.name === storyName);
+  const storyGif = storyEntry?.sha
+    ? { sha: storyEntry.sha, size: storyEntry.size || 0 }
+    : null;
 
   const screenshots = entries
     .filter(
@@ -221,12 +340,27 @@ async function inspectDistAssets(repoName, branch) {
     )
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
     .slice(0, 8)
-    .map((e) => ({
-      url: `${rawDist}/${e.name}`,
-      label: formatScreenshotLabel(e.name),
-    }));
+    .map((e) => {
+      const ver = e.sha ? `?v=${shortSha(e.sha)}` : "";
+      return {
+        url: `${rawDist}/${e.name}${ver}`,
+        label: formatScreenshotLabel(e.name),
+      };
+    });
 
-  return { hasStoryGif, screenshots };
+  return { storyGif, screenshots };
+}
+
+async function fetchStoryGifUpdatedAt(repoName, branch) {
+  const commits = await getJson(
+    `https://api.github.com/repos/${OWNER}/${repoName}/commits?path=${encodeURIComponent(
+      `dist/${repoName}-story.gif`
+    )}&sha=${encodeURIComponent(branch)}&per_page=1`
+  );
+  if (Array.isArray(commits) && commits[0]?.commit) {
+    return commits[0].commit.committer?.date || commits[0].commit.author?.date || null;
+  }
+  return null;
 }
 
 function parseReleaseNotes(body) {
@@ -282,6 +416,16 @@ function classify(topics = []) {
   return null;
 }
 
+let prevCatalog = null;
+try {
+  prevCatalog = JSON.parse(await readFile("data/catalog.json", "utf8"));
+} catch {
+  prevCatalog = null;
+}
+const prevBySlug = new Map(
+  Array.isArray(prevCatalog?.items) ? prevCatalog.items.map((item) => [item.slug, item]) : []
+);
+
 const repos = await getJson(
   `https://api.github.com/users/${OWNER}/repos?type=owner&per_page=100&sort=pushed`
 );
@@ -290,9 +434,8 @@ if (!Array.isArray(repos)) {
   throw new Error("Failed to fetch repository list from GitHub API.");
 }
 
-await rm("media", { recursive: true, force: true });
 await mkdir("media", { recursive: true });
-
+const activeMediaFiles = new Set();
 const items = [];
 
 for (const repo of repos) {
@@ -305,6 +448,7 @@ for (const repo of repos) {
 
   const branch = repo.default_branch || "main";
   const rawBase = `https://raw.githubusercontent.com/${OWNER}/${repo.name}/${branch}`;
+  const prevItem = prevBySlug.get(repo.name) || null;
 
   const [release, hacs, iconUrl, distAssets] = await Promise.all([
     getJson(`https://api.github.com/repos/${OWNER}/${repo.name}/releases/latest`),
@@ -313,13 +457,29 @@ for (const repo of repos) {
     inspectDistAssets(repo.name, branch),
   ]);
 
-  const gifUrl = `${rawBase}/dist/${repo.name}-story.gif`;
-  const media = await extractMedia(repo.name, gifUrl);
+  const storyGif = distAssets.storyGif;
+  const storyGifUpdatedAt = storyGif
+    ? await fetchStoryGifUpdatedAt(repo.name, branch)
+    : null;
 
-  let seedHue = await extractSeedHue(media.poster || iconUrl, repo.name);
-  if (iconUrl && !media.poster) {
+  const fallbackGifUrl = `${rawBase}/dist/${repo.name}-story.gif`;
+  const media = await resolveMedia({
+    slug: repo.name,
+    storyGif,
+    fallbackGifUrl,
+    prevItem,
+    activeMediaFiles,
+  });
+
+  const seedSource = media.posterDiskPath || iconUrl;
+  let seedHue =
+    media.reused && Number.isFinite(prevItem?.seedHue)
+      ? prevItem.seedHue
+      : await extractSeedHue(seedSource, repo.name);
+  if (iconUrl && !media.posterDiskPath && !(media.reused && Number.isFinite(prevItem?.seedHue))) {
     seedHue = await extractSeedHue(iconUrl, repo.name);
   }
+
   const ignoredTopics = new Set([
     repo.name.toLowerCase(),
     "hacs",
@@ -330,6 +490,7 @@ for (const repo of repos) {
     "custom-integration",
   ]);
   const topics = (repo.topics || []).filter((t) => !ignoredTopics.has(t.toLowerCase()));
+  const gifVer = storyGif?.sha ? `?v=${shortSha(storyGif.sha)}` : "";
 
   items.push({
     slug: repo.name,
@@ -341,11 +502,13 @@ for (const repo of repos) {
     topics,
     version: release?.tag_name || null,
     releaseNotes: parseReleaseNotes(release?.body),
-    updatedAt: release?.published_at || repo.pushed_at,
+    updatedAt: latestIsoDate(release?.published_at, storyGifUpdatedAt) || repo.pushed_at,
     createdAt: repo.created_at || null,
     repoUrl: repo.html_url,
     demoUrl: repo.homepage || null,
-    gifUrl: media.poster ? gifUrl : null,
+    storyGifSha: storyGif?.sha || null,
+    storyGifUpdatedAt,
+    gifUrl: media.poster ? `${fallbackGifUrl}${gifVer}` : null,
     poster: media.poster,
     video: media.video,
     screenshots: distAssets.screenshots,
@@ -356,12 +519,32 @@ for (const repo of repos) {
   });
 }
 
+const existingMedia = await readdir("media").catch(() => []);
+for (const file of existingMedia) {
+  if (!activeMediaFiles.has(file)) {
+    await rm(`media/${file}`, { force: true });
+    console.log(`  Removed orphaned media/${file}`);
+  }
+}
+
 items.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+
+const prevItemsJson = Array.isArray(prevCatalog?.items)
+  ? JSON.stringify(prevCatalog.items)
+  : null;
+const nextItemsJson = JSON.stringify(items);
+const generatedAt =
+  !FORCE_TRANSCODE &&
+  prevCatalog?.generatedAt &&
+  prevCatalog?.owner === OWNER &&
+  prevItemsJson === nextItemsJson
+    ? prevCatalog.generatedAt
+    : new Date().toISOString();
 
 await mkdir("data", { recursive: true });
 await writeFile(
   "data/catalog.json",
-  JSON.stringify({ generatedAt: new Date().toISOString(), owner: OWNER, items }, null, 2) + "\n"
+  JSON.stringify({ generatedAt, owner: OWNER, items }, null, 2) + "\n"
 );
 
 console.log(`Wrote ${items.length} projects to data/catalog.json`);
