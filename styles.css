@@ -1344,6 +1344,26 @@ body.is-scrolled .app-bar {
   font-size: 0.92rem;
 }
 
+.btn-tonal.btn-ha-add {
+  background: light-dark(var(--surface-container-high), var(--secondary-container));
+  color: light-dark(var(--on-surface), var(--on-secondary-container));
+}
+
+.btn-tonal.btn-ha-add:hover {
+  background: light-dark(
+    var(--surface-container-highest),
+    color-mix(in srgb, var(--secondary-container) 88%, var(--on-secondary-container))
+  );
+}
+
+.ha-brand-icon {
+  flex: none;
+  display: block;
+  transform: translateY(-0.5px);
+  filter: drop-shadow(0 0.5px 1px light-dark(rgba(0, 48, 73, 0.24), rgba(0, 0, 0, 0.22)));
+  forced-color-adjust: none;
+}
+
 /* ==========================================================================
    Catalog Sections & Desktop Filled Media Cards vs Mobile Google Play Rows
    ========================================================================== */

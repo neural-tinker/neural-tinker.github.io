@@ -450,7 +450,8 @@ for (const repo of repos) {
   const rawBase = `https://raw.githubusercontent.com/${OWNER}/${repo.name}/${branch}`;
   const prevItem = prevBySlug.get(repo.name) || null;
 
-  const [release, hacs, iconUrl, distAssets] = await Promise.all([
+  // Home Assistant Marketplace still reads repository display metadata from hacs.json
+  const [release, marketplaceMeta, iconUrl, distAssets] = await Promise.all([
     getJson(`https://api.github.com/repos/${OWNER}/${repo.name}/releases/latest`),
     getJson(`${rawBase}/hacs.json`),
     findAppIcon(repo.name, branch, category.section),
@@ -483,7 +484,9 @@ for (const repo of repos) {
   const ignoredTopics = new Set([
     repo.name.toLowerCase(),
     "hacs",
+    "marketplace",
     "home-assistant",
+    "home-assistant-marketplace",
     "home-assistant-dashboard",
     "lovelace",
     "lovelace-card",
@@ -494,7 +497,7 @@ for (const repo of repos) {
 
   items.push({
     slug: repo.name,
-    name: hacs?.name || repo.name,
+    name: marketplaceMeta?.name || repo.name,
     description: repo.description || "",
     tab: category.tab,
     section: category.section,
