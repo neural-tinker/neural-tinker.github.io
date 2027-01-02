@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ASSET_VERSION = "10";
+const ASSET_VERSION = "11";
 const AVATAR_BASE = "https://avatars.githubusercontent.com/u/194886944?v=4";
 
 const STORE_ICONS = {
@@ -72,7 +72,7 @@ const STORES = [
     title: "Neural Tinker · Home Assistant App Store",
     ogTitle: "Neural Tinker · Home Assistant App Store",
     description:
-      "Open-source Home Assistant custom integrations, HACS packages, Lovelace dashboard cards, and live browser sandboxes by @neural-tinker.",
+      "Open-source Home Assistant custom integrations, Marketplace packages, Lovelace dashboard cards, and live browser sandboxes by @neural-tinker.",
     ogDescription:
       "Open-source Home Assistant custom integrations, Lovelace dashboard suites, and instant browser sandboxes.",
     h1: "Neural Tinker Home Assistant App Store",

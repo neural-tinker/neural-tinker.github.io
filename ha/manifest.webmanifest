@@ -1,7 +1,7 @@
 {
   "name": "Neural Tinker · HA App Store",
   "short_name": "NT · HA Store",
-  "description": "Open-source Home Assistant custom integrations, HACS packages, Lovelace dashboard cards, and live browser sandboxes by @neural-tinker.",
+  "description": "Open-source Home Assistant custom integrations, Marketplace packages, Lovelace dashboard cards, and live browser sandboxes by @neural-tinker.",
   "start_url": "/ha/",
   "scope": "/ha/",
   "display": "standalone",
