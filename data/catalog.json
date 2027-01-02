@@ -1,34 +1,7 @@
 {
-  "generatedAt": "2027-01-01T14:56:38.654Z",
+  "generatedAt": "2027-01-02T04:40:30.970Z",
   "owner": "neural-tinker",
   "items": [
-    {
-      "slug": "aether-meditation",
-      "name": "Aether Meditation",
-      "description": "Procedural meditation console with pure-NumPy singing bowls, throat singing, wordless Om choir, Pranayama breath/mala pacing, Yoga Nidra arcs (up to 1 hr), and portable MP3 export.",
-      "tab": "ha",
-      "section": "integration",
-      "tags": [
-        "Audio & Media"
-      ],
-      "topics": [],
-      "version": "v1.0.2",
-      "releaseNotes": [
-        "Fixed window.customCards documentationURL in custom_components/aether_meditation/frontend/aether-meditation.js so Home Assistant's card help link points to the public standalone repository (https://github.com/neural-tinker/aether-meditation) instead of returning a 404."
-      ],
-      "updatedAt": "2027-01-01T03:57:51Z",
-      "createdAt": "2027-01-01T02:37:34Z",
-      "repoUrl": "https://github.com/neural-tinker/aether-meditation",
-      "demoUrl": "https://neural-tinker.github.io/aether-meditation/",
-      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-meditation/main/dist/aether-meditation-story.gif",
-      "poster": "media/aether-meditation.webp",
-      "video": "media/aether-meditation.mp4",
-      "screenshots": [],
-      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aether-meditation/main/custom_components/aether_meditation/brand/icon@2x.png",
-      "seedHue": 226,
-      "stars": 0,
-      "license": "MIT"
-    },
     {
       "slug": "home-chronicle",
       "name": "HomeChronicle",
@@ -39,14 +12,13 @@
         "Household"
       ],
       "topics": [],
-      "version": "v1.0.2",
+      "version": "v1.0.5",
       "releaseNotes": [
-        "Single-View Household Appliance Group Chat Pivot: Streamlined HomeChronicle into one focused chronological group chat where 10–20 major household appliances banter and react to real state changes while The House (house_name) moderates in first person (observant_home, weary_foundation, dignified_manor, smart_chassis, deadpan_house, or custom)—removing RPG quests, streaks, XP, and multi-tab clutter.",
-        "Smart 10–20 Appliance Cast Discovery & Multi-Turn Local Rivalry Banter (lite Default): Auto-discovers up to 20 major household entities during setup with an 18-archetype cast roster, power-regime standby jitter filtering (< 15 W ignored), repeat-burst detection, and cross-appliance rivalry comebacks (Patio Door vs. Thermostat, Washer vs. Dryer, Grid Accountant surges, and House chime-ins) with 0 external API calls.",
-        "Assist / Local LLM Group Chat (full Mode): Connects any generative Home Assistant Conversation Agent (Ollama, OpenAI, Gemini, Anthropic, or LLM-backed Assist; rejects non-generative intent pipelines) with live cast state + 8-message chat memory, 40/day banter quota, 45s scene batching, and automatic local fallback.",
-        "Top-Layer Household Cast & AI Setup Modal & Updated Entities/Services/YAML: Ships a single-header <dialog> (MODAL-) with native <ha-selector> entity picking and inline personality editing, exposes 4 focused entities and 3 services (home_chronicle.prompt_banter, home_chronicle.dismiss_chat_message, home_chronicle.clear_chat_history), and updates card YAML options (show_cast_bar, show_trigger_context, max_chat_messages: 30, card_height: 620, removing default_tab and show_streaks)."
+        "Header Pill Reordering & Embedded Cast Grid Chevron: Places the AI / Local status pill to the left of the House Voice pill and embeds the collapsible Cast Grid chevron directly inside the House Voice pill whenever Cast Grid access is enabled.",
+        "Prompt Household Chat Modal (MODAL-) & Topic-Aware Banter: Adds a Top-Layer Prompt Household Chat <dialog> modal (mdi:forum-plus-outline) with a default-checked Household Roll Call toggle or a <= 160-character custom topic prompt so The House and appliances react and argue in both lite (topic-aware local banter) and full (Assist / Local LLM) modes.",
+        "Admin-Only House Voice Switching: Restricts upper-left House Crest select.home_chronicle_narrator_persona More-Info access and backend persona switching to Home Assistant Admins while keeping native More-Info popups active on Cast entity pills and chat appliance avatars."
       ],
-      "updatedAt": "2027-01-01T02:33:58Z",
+      "updatedAt": "2027-01-02T02:17:34Z",
       "createdAt": "2026-12-17T00:33:38Z",
       "repoUrl": "https://github.com/neural-tinker/home-chronicle",
       "demoUrl": "https://neural-tinker.github.io/home-chronicle/",
@@ -55,6 +27,34 @@
       "video": "media/home-chronicle.mp4",
       "screenshots": [],
       "iconUrl": "https://raw.githubusercontent.com/neural-tinker/home-chronicle/main/custom_components/home_chronicle/brand/icon@2x.png",
+      "seedHue": 225,
+      "stars": 0,
+      "license": "MIT"
+    },
+    {
+      "slug": "aether-meditation",
+      "name": "Aether Meditation",
+      "description": "Procedural meditation console with pure-NumPy singing bowls, throat singing, wordless Om choir, Pranayama breath/mala pacing, Yoga Nidra arcs (up to 1 hr), and portable MP3 export.",
+      "tab": "ha",
+      "section": "integration",
+      "tags": [
+        "Audio & Media"
+      ],
+      "topics": [],
+      "version": "v1.0.4",
+      "releaseNotes": [
+        "C1-Continuous Acoustic Pranayama & Seamless Multi-Cycle Synthesis (meditation_synth.py, session_composer.py, broadcast.py, export.py): Added vectorized causal 2-pole IIR low-pass filtering with sample-accurate cross-cycle state carryover, lookahead breath phase alignment (_advance_breath_cursor, _breath_checkpoints), an uninterrupted grounding breath floor with poised retention plateaus on Box and 4-7-8, and Hann-windowed overlap crossfades across live LAN broadcasts and offline MP3 exports (with explicit -f mp3 output formatting for ffmpeg).",
+        "Gapless Web Audio Headphone Preview (frontend/aether-meditation.js): Upgraded browser and Companion App headphone preview to sample-accurate Web Audio (AudioBufferSourceNode + GainNode crossfade retirement) locked to complete breath cycles, with smooth live hot-refresh when settings change while loading or playing."
+      ],
+      "updatedAt": "2027-01-01T22:59:34Z",
+      "createdAt": "2027-01-01T02:37:34Z",
+      "repoUrl": "https://github.com/neural-tinker/aether-meditation",
+      "demoUrl": "https://neural-tinker.github.io/aether-meditation/",
+      "gifUrl": "https://raw.githubusercontent.com/neural-tinker/aether-meditation/main/dist/aether-meditation-story.gif",
+      "poster": "media/aether-meditation.webp",
+      "video": "media/aether-meditation.mp4",
+      "screenshots": [],
+      "iconUrl": "https://raw.githubusercontent.com/neural-tinker/aether-meditation/main/custom_components/aether_meditation/brand/icon@2x.png",
       "seedHue": 226,
       "stars": 0,
       "license": "MIT"
@@ -69,13 +69,13 @@
         "Household"
       ],
       "topics": [],
-      "version": "v2.0.10",
+      "version": "v2.0.11",
       "releaseNotes": [
-        "4-View Grocery Insights Suite (<aisle-flow-history>): Replaced the legacy bar graph with an MDI-first 4-view analytics suite—Trending (horizontal staples leaderboard with period-over-period ▲ +N / New deltas, Top Bought vs. Rising Fastest sorting, and median repeat-cycle cadence), Breakdown (interactive By Aisle / By Store SVG Donut chart with %-share legend and tap-slice filtering), Timeline (smooth SVG Line + Area chart tracking items purchased and distinct checkout_id shopping trips), and Restock (Due-Soon Watchlist with 1-tap mdi:cart-plus Quick-Add back to a store list).",
-        "Insights Configuration & Legacy Compatibility: Updated default_chart_mode to \"trending\" | \"breakdown\" | \"timeline\" | \"restock\" (default \"trending\"), automatically mapping legacy \"by_item\" to \"trending\" and \"over_time\" to \"timeline\" across backend and frontend normalization.",
-        "Pre-Checkout Starred Items Left Layout: Moved the green Checkout button (mdi:cart-check) in the pre-checkout Starred Items Left <dialog> directly underneath the remaining starred items list so shoppers review remaining must-buy items before confirming checkout."
+        "Native Checkout Entities & Domain Bus Events: Added event.aisle_flow_checkout (checkout_completed / checkout_undone) and sensor.aisle_flow_last_checkout (timestamp, surviving restarts and reverting cleanly on Undo) grouped under the Aisle Flow service device (Platform.EVENT + Platform.SENSOR), paired with stateless aisle_flow_checkout and aisle_flow_checkout_undone bus events.",
+        "Auto-Installed Companion App Push Notification Blueprints: Automatically provisions two ready-to-use Home Assistant Automation Blueprints into <config>/blueprints/automation/aisle_flow/ (checkout_notify_after_undo.yaml waiting past the Undo grace window and checkout_notify_instant_retract.yaml pushing immediately with clear_notification Undo retraction), with multi-device mobile_app selection, shared_lists_only, store_filter, and automatic shopper-device skipping, plus clean blueprint removal on async_remove_entry.",
+        "Storage Schema v5 (recent_checkouts): Persists bounded, recorder-safe checkout snapshots (<= 25 checkouts, <= 50 items each, pre-formatted item_summary, zero media/auth URLs) to back sensor.aisle_flow_last_checkout and Undo reversion across restarts without leaking initial starter seeds."
       ],
-      "updatedAt": "2027-01-01T02:28:14Z",
+      "updatedAt": "2027-01-01T20:15:52Z",
       "createdAt": "2026-11-28T01:47:23Z",
       "repoUrl": "https://github.com/neural-tinker/aisle-flow",
       "demoUrl": "https://neural-tinker.github.io/aisle-flow/",
